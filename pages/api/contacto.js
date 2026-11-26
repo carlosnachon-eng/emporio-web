@@ -70,7 +70,8 @@ export default async function handler(req, res) {
       contact: { name: nombre, phone: whatsapp, email, service: service || operacion || "GENERAL_CONTACT" },
       fetchImpl: fetch,
     }).catch(() => ({ status: "failed_open" }));
-    return res.status(200).json({ success: true, lead_id: lead.leadId, respondio: respondio.status });
+    console.info("[respondio-lead-sync]", respondio.status);
+    return res.status(200).json({ success: true, lead_id: lead.leadId });
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }

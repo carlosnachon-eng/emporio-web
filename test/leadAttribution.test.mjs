@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  ATTRIBUTION_TTL_MS,
   createLeadSubmissionContext,
   readLeadAttribution,
   UUID_PATTERN,
@@ -34,6 +35,21 @@ test("conserva first touch y actualiza last touch sin datos personales", () => {
   assert.equal(second.first_touch.referrer, "https://www.google.com/search");
   assert.equal(second.last_touch.landing_path, "/contacto");
   assert.equal(JSON.stringify(second).includes("@"), false);
+  assert.equal(Date.parse(first.expires_at) - Date.parse("2026-11-01T12:00:00.000Z"), ATTRIBUTION_TTL_MS);
+});
+
+test("renueva la atribución cuando el identificador ya caducó", () => {
+  const storage = memoryStorage();
+  const first = readLeadAttribution({
+    location: { pathname: "/", search: "" }, documentRef: { referrer: "" }, storage,
+    now: "2026-11-01T00:00:00.000Z",
+  });
+  const later = readLeadAttribution({
+    location: { pathname: "/contacto", search: "" }, documentRef: { referrer: "" }, storage,
+    now: "2026-11-02T00:00:01.000Z",
+  });
+  assert.notEqual(later.attribution_id, first.attribution_id);
+  assert.equal(later.first_touch.landing_path, "/contacto");
 });
 
 test("genera un lead_id nuevo por envío", () => {

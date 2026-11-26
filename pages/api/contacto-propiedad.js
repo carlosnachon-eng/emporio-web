@@ -140,11 +140,11 @@ export default async function handler(req, res) {
     }).catch(() => ({ status: "failed_open" }));
 
     console.log("Correo enviado correctamente, id de Resend:", data.id);
+    console.info("[respondio-lead-sync]", respondio.status);
     return res.status(200).json({
       success: true,
       resendId: data.id,
       lead_id: lead.leadId,
-      respondio: respondio.status,
     });
   } catch (error) {
     console.error("Excepción al enviar correo:", error.message);

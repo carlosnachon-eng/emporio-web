@@ -13,7 +13,7 @@ Rama de trabajo: `codex/seo-commercial-phase-1`. Esta entrega no modifica produc
 ### Después propuesto
 
 - Cada envío de formulario recibe un UUID anónimo `lead_id` y un `attribution_id` persistente.
-- Se conservan primera y última interacción: fuente, medio, campaña, ruta inicial, referencia y fecha. No se guardan datos personales en GA4.
+- Se conservan durante la sesión, con caducidad máxima de 24 horas, la primera y última interacción: fuente, medio, campaña, ruta inicial, referencia sin query string y fecha. No se guardan datos personales en GA4.
 - El `lead_id` aparece en el correo interno y viaja al registro de solicitudes y al piloto cifrado de fichas.
 - Los enlaces a WhatsApp añaden `Referencia: <lead_id>` al mensaje precargado. `site_whatsapp_click` sigue significando sólo clic.
 - Un endpoint autenticado acepta posteriormente las etapas `conversation_started`, `qualified`, `closed_won` y `closed_lost` y envía a GA4 únicamente `lead_id` y etapa.
@@ -57,7 +57,7 @@ No se tocaron Blindaje Legal, Torre Zaia ni otras páginas. Las condiciones come
 
 ## 4. Riesgos y controles
 
-- **Atribución:** bloquear `localStorage` reduce la continuidad de primera/última interacción, pero no impide crear el `lead_id` del envío.
+- **Atribución:** se usa `sessionStorage`, con caducidad máxima de 24 horas y limpieza del identificador legado de `localStorage`. Bloquear el almacenamiento reduce la continuidad, pero no impide crear el `lead_id` del envío.
 - **WhatsApp:** el identificador sólo llega al sistema comercial si la persona envía el mensaje; un clic no se reclasifica como conversación.
 - **Respond.io:** el endpoint y los nombres reales de campos deben validarse antes de activar el adaptador. La integración falla de forma abierta y no bloquea el formulario.
 - **Categorías sin inventario:** mantener 200 estabiliza la URL, pero exige una revisión editorial y comercial periódica para que el contenido siga siendo útil.

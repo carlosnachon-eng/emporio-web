@@ -3,6 +3,7 @@ import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
+import { createLeadSubmissionContext } from "../lib/leadAttribution";
 
 const CSS = `
 * { box-sizing: border-box; }
@@ -90,10 +91,11 @@ export default function Propietarios() {
     setEnviando(true);
     setErrorEnvio("");
     let envioCompletado = false;
+    const leadContext = createLeadSubmissionContext();
 
     try {
       const servicio = form.operacion === "Renta" ? "RENT_PROPERTY" : "SELL_PROPERTY";
-      const respuesta = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, service: servicio, source: "website", campaign: new URLSearchParams(window.location.search).get("utm_campaign") || "", landing_path: "/propietarios", asunto: "Nuevo propietario interesado" }) });
+      const respuesta = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, ...leadContext, service: servicio, source: "website", campaign: new URLSearchParams(window.location.search).get("utm_campaign") || "", landing_path: "/propietarios", asunto: "Nuevo propietario interesado" }) });
       if (!respuesta.ok) {
         setErrorEnvio("No pudimos enviar tu información. Inténtalo nuevamente o escríbenos por WhatsApp.");
         registrarEventoSitio("site_form_error", {
@@ -105,6 +107,7 @@ export default function Propietarios() {
         return;
       }
 
+      const resultado = await respuesta.json().catch(() => ({}));
       registrarEventoSitio("site_form_submit", {
         contexto: "captacion_propietarios",
         tipo_formulario: "captacion_propietario",
@@ -112,6 +115,10 @@ export default function Propietarios() {
         plaza: form.plaza,
         servicio,
         source: "website",
+        form_id: "captacion_propietario",
+        lead_id: resultado.lead_id || leadContext.lead_id,
+        attribution_id: leadContext.attribution_id,
+        lead_stage: "form_submitted",
       });
       envioCompletado = true;
       setEnviado(true);

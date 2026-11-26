@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import { registrarEventoSitio } from "../../lib/siteAnalytics";
+import { createLeadSubmissionContext } from "../../lib/leadAttribution";
 import styles from "./AdministrationExperience.module.css";
 
 const ROUTE = "/administracion-de-propiedades-veracruz";
@@ -213,6 +214,7 @@ export default function VeracruzAdministrationExperience() {
     submissionActive.current = true;
     setStatus("sending");
     let completed = false;
+    const leadContext = createLeadSubmissionContext();
 
     try {
       const response = await fetch("/api/contacto", {
@@ -232,11 +234,19 @@ export default function VeracruzAdministrationExperience() {
           source: "website",
           campaign: readCampaign(),
           landing_path: ROUTE,
+          consentimiento: form.acepta,
+          ...leadContext,
         }),
       });
 
       if (!response.ok) throw new Error("send_error");
-      const analytics = analyticsPayload();
+      const result = await response.json().catch(() => ({}));
+      const analytics = analyticsPayload({
+        form_id: "asesoria_administracion_veracruz",
+        lead_id: result.lead_id || leadContext.lead_id,
+        attribution_id: leadContext.attribution_id,
+        lead_stage: "form_submitted",
+      });
       registrarEventoSitio("site_form_submit", analytics);
       registrarEventoSitio(CONVERSION_EVENT, analytics);
       completed = true;
