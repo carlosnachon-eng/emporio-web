@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
 import { createLeadSubmissionContext } from "../lib/leadAttribution";
+import FormPrivacyNotice from "./FormPrivacyNotice";
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const INITIAL = {
   nombre: "", whatsapp: "", email: "", tipo: "", zona: "", enVenta: "",
-  precio: "", comentarios: "", ownerScenario: "opinion_valor",
+  precio: "", comentarios: "", ownerScenario: "opinion_valor", consentimiento: false,
 };
 const inputStyle = {
   display: "block", width: "100%", marginTop: 7, padding: "13px 14px",
@@ -44,6 +45,7 @@ export default function OwnerLeadForm({ config, requestedScenario = "opinion_val
       colonia: clean(form.zona, 160),
       propiedad_en_venta: form.enVenta === "si" ? "Sí" : form.enVenta === "no" ? "No" : "",
       precio_esperado: clean(form.precio, 80),
+      consentimiento: form.consentimiento,
       comentarios: clean(form.comentarios, 1000),
       owner_scenario: clean(form.ownerScenario || config.defaultScenario, 50),
       asunto: clean(config.subject, 160),
@@ -108,8 +110,9 @@ export default function OwnerLeadForm({ config, requestedScenario = "opinion_val
         <label className="owner-wide">Comentario breve <span>(opcional)</span><textarea style={{ ...inputStyle, minHeight: 92, resize: "vertical" }} maxLength="1000" value={form.comentarios} onChange={change("comentarios")} placeholder="Cuéntanos lo más importante sobre tu propiedad" /></label>
       </div>
       {status === "error" && <p className="owner-error" role="alert">No pudimos enviar la solicitud. Intenta nuevamente en unos minutos.</p>}
-      <button className="owner-submit" disabled={status === "sending"} type="submit">{status === "sending" ? "Enviando…" : "Solicitar Opinión de Valor"}</button>
-      <p className="owner-privacy">Usaremos tus datos únicamente para atender esta solicitud. La Opinión de Valor es una orientación comercial y no sustituye un avalúo bancario o certificado.</p>
+      <FormPrivacyNotice explicit checked={form.consentimiento} onChange={(event) => setForm((prev) => ({ ...prev, consentimiento: event.target.checked }))} />
+      <button className="owner-submit" disabled={status === "sending" || !form.consentimiento} type="submit">{status === "sending" ? "Enviando…" : "Solicitar Opinión de Valor"}</button>
+      <p className="owner-privacy">La Opinión de Valor es una orientación comercial y no sustituye un avalúo bancario o certificado.</p>
     </form>
   );
 }

@@ -439,7 +439,7 @@ export default function VeracruzAdministrationExperience() {
                     <label>Ciudad o zona<input name="zona" value={form.zona} onChange={updateForm} required placeholder="Veracruz, Boca del Río, Riviera Veracruzana o Alvarado" /></label>
                     <label className={styles.fullField}>¿Qué necesitas resolver?<textarea name="comentarios" value={form.comentarios} onChange={updateForm} rows="3" /></label>
                   </div>
-                  <label className={styles.consent}><input type="checkbox" name="acepta" checked={form.acepta} onChange={updateForm} required /><span>Acepto ser contactado para recibir información sobre el servicio y he leído el <a href="/aviso-privacidad">aviso de privacidad</a>.</span></label>
+                  <label className={styles.consent}><input type="checkbox" name="acepta" checked={form.acepta} onChange={updateForm} required /><span>Acepto ser contactado y el tratamiento de los datos de esta solicitud conforme al <a href="/aviso-privacidad">aviso de privacidad</a>.</span></label>
                   {status === "error" && <p className={styles.errorMessage} role="alert">No pudimos enviar la solicitud. Inténtalo nuevamente o escríbenos por WhatsApp.</p>}
                   <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Enviando…" : "Solicitar evaluación"}{status !== "sending" && <Icon name="arrow" size={18} />}</button>
                 </form>

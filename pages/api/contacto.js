@@ -1,4 +1,7 @@
 import { prepareLeadEnvelope, syncLeadToRespondio } from "../../lib/leadLifecycle.mjs";
+import { resolveContactDelivery } from "../../lib/contactDelivery.mjs";
+
+const EXPLICIT_CONSENT_SERVICES = new Set(["SELL_PROPERTY", "RENT_PROPERTY", "PROPERTY_MANAGEMENT"]);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -8,8 +11,12 @@ export default async function handler(req, res) {
   if (!nombre || !whatsapp) {
     return res.status(400).json({ error: "Faltan campos requeridos" });
   }
+  if (EXPLICIT_CONSENT_SERVICES.has(service) && req.body?.consentimiento !== true) {
+    return res.status(400).json({ error: "Se requiere consentimiento para esta solicitud" });
+  }
 
-  const subject = asunto || "Nuevo contacto desde emporioinmobiliario.com.mx";
+  const delivery = resolveContactDelivery(process.env);
+  const subject = `${delivery.subjectPrefix}${asunto || "Nuevo contacto desde emporioinmobiliario.com.mx"}`;
   const lead = prepareLeadEnvelope(req.body);
 
   const html = `
@@ -56,7 +63,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: "Emporio Web <cobros@emporioinmobiliario.com.mx>",
-        to: ["ventas@emporioinmobiliario.mx"],
+        to: delivery.recipients,
         subject,
         html,
       }),
@@ -71,7 +78,11 @@ export default async function handler(req, res) {
       fetchImpl: fetch,
     }).catch(() => ({ status: "failed_open" }));
     console.info("[respondio-lead-sync]", respondio.status);
-    return res.status(200).json({ success: true, lead_id: lead.leadId });
+    return res.status(200).json({
+      success: true,
+      lead_id: lead.leadId,
+      ...(delivery.isQa ? { qa_delivery: true, resend_id: data.id } : {}),
+    });
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }

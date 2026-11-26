@@ -325,6 +325,7 @@ export default function AdministrationExperience() {
           operacion: "Administración de inmueble",
           service: "PROPERTY_MANAGEMENT",
           landing_path: "/administracion",
+          consentimiento: form.acepta,
           ...leadContext,
         }),
       });
@@ -753,7 +754,7 @@ export default function AdministrationExperience() {
                   </div>
                   <label className={styles.consent}>
                     <input type="checkbox" name="acepta" checked={form.acepta} onChange={updateForm} required />
-                    <span>Acepto ser contactado para recibir información sobre el servicio y he leído el <a href="/aviso-privacidad">aviso de privacidad</a>.</span>
+                    <span>Acepto ser contactado y el tratamiento de los datos de esta solicitud conforme al <a href="/aviso-privacidad">aviso de privacidad</a>.</span>
                   </label>
                   {status === "error" && (
                     <p className={styles.errorMessage} role="alert">

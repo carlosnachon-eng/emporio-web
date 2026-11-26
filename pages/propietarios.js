@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import FormPrivacyNotice from "../components/FormPrivacyNotice";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
 import { createLeadSubmissionContext } from "../lib/leadAttribution";
 
@@ -78,7 +79,7 @@ const Cross = () => (
 );
 
 export default function Propietarios() {
-  const [form, setForm] = useState({ nombre: "", email: "", whatsapp: "", colonia: "", tipo: "", operacion: "", plaza: "", comentarios: "" });
+  const [form, setForm] = useState({ nombre: "", email: "", whatsapp: "", colonia: "", tipo: "", operacion: "", plaza: "", comentarios: "", consentimiento: false });
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState("");
@@ -505,7 +506,12 @@ export default function Propietarios() {
                     {errorEnvio}
                   </p>
                 )}
-                <button onClick={handleEnviar} disabled={enviando || !form.nombre || !form.whatsapp}
+                <FormPrivacyNotice
+                  explicit
+                  checked={form.consentimiento}
+                  onChange={e => setForm(v => ({ ...v, consentimiento: e.target.checked }))}
+                />
+                <button onClick={handleEnviar} disabled={enviando || !form.nombre || !form.whatsapp || !form.consentimiento}
                   style={{ width: "100%", background: "#C8102E", color: "#fff", border: "none", borderRadius: 12, padding: "15px", fontWeight: 800, fontSize: 16, cursor: enviando ? "not-allowed" : "pointer", opacity: enviando ? 0.7 : 1, fontFamily: "'Montserrat', sans-serif" }}>
                   {enviando ? "Enviando..." : "📩 Quiero que promuevan mi propiedad"}
                 </button>

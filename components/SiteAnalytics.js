@@ -4,6 +4,17 @@ import { registrarEventoSitio } from "../lib/siteAnalytics";
 import { createLeadId, readLeadAttribution } from "../lib/leadAttribution";
 
 const RUTAS_EXCLUIDAS = ["/verificar", "/verificar-carta"];
+const RUTAS_TRAZABILIDAD_COMERCIAL = new Set([
+  "/contacto",
+  "/propietarios",
+  "/administracion",
+  "/administracion-de-propiedades-veracruz",
+  "/inmobiliaria-veracruz",
+  "/vender-propiedad-puebla",
+  "/vender-propiedad-veracruz",
+  "/casas-en-venta-puebla",
+  "/departamentos-en-venta-puebla",
+]);
 
 function rutaLimpia(asPath) {
   return String(asPath || "").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
@@ -26,6 +37,10 @@ function contextoRuta(ruta) {
   if (ruta.startsWith("/casas-nuevas")) return "casas_nuevas";
   if (["/torre-zaia","/equiah","/bau22","/rincon-de-los-suenos"].includes(ruta)) return "desarrollo";
   return "sitio_general";
+}
+
+function permiteTrazabilidadComercial(ruta) {
+  return RUTAS_TRAZABILIDAD_COMERCIAL.has(ruta) || /^\/propiedades\/[^/]+$/.test(ruta);
 }
 
 function tipoFormulario(ruta) {
@@ -67,7 +82,8 @@ export default function SiteAnalytics() {
     const formulario = tipoFormulario(ruta);
     const plaza = ruta === "/vender-propiedad-veracruz" ? "VERACRUZ" : ruta === "/vender-propiedad-puebla" ? "PUEBLA" : "";
     const campaign = new URLSearchParams(window.location.search).get("utm_campaign") || "";
-    const attribution = readLeadAttribution();
+    const trazabilidadComercial = permiteTrazabilidadComercial(ruta);
+    const attribution = trazabilidadComercial ? readLeadAttribution() : null;
 
     if (plaza) registrarEventoSitio("site_page_view", { contexto, ruta, plaza, servicio:"SELL_PROPERTY", source:"website", campaign });
     if (/^\/propiedades\/[^/]+$/.test(ruta)) registrarEventoSitio("site_property_view", { contexto, ruta });
@@ -78,7 +94,7 @@ export default function SiteAnalytics() {
       const clasificacion = clasificarEnlace(anchor, ruta);
       if (!clasificacion) return;
       let leadId = "";
-      if (clasificacion.evento === "site_whatsapp_click") {
+      if (clasificacion.evento === "site_whatsapp_click" && trazabilidadComercial) {
         leadId = createLeadId();
         try {
           const whatsappUrl = new URL(anchor.href);
@@ -95,7 +111,7 @@ export default function SiteAnalytics() {
         destino: clasificacion.destino,
         ubicacion: anchor.closest("nav") ? "navegacion" : anchor.closest("footer") ? "footer" : anchor.dataset.proyectoCta ? anchor.dataset.proyectoCta.slice(0,100) : anchor.getAttribute("aria-label") ? "elemento_etiquetado" : "contenido",
         ruta,
-        ...(leadId ? { lead_id: leadId, attribution_id: attribution.attribution_id, lead_stage: "click" } : {}),
+        ...(leadId ? { lead_id: leadId, attribution_id: attribution?.attribution_id, lead_stage: "click" } : {}),
       });
     };
     const focus = (event) => {

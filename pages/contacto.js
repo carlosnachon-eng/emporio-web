@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import FormPrivacyNotice from "../components/FormPrivacyNotice";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
 import { createLeadSubmissionContext } from "../lib/leadAttribution";
 
@@ -160,6 +161,7 @@ export default function Contacto() {
                       {errorEnvio}
                     </p>
                   )}
+                  <FormPrivacyNotice />
                   <button onClick={handleEnviar} disabled={enviando || !form.nombre || !form.whatsapp}
                     style={{ width: "100%", background: "#C8102E", color: "#fff", border: "none", borderRadius: 12, padding: "14px", fontWeight: 800, fontSize: 15, cursor: enviando ? "not-allowed" : "pointer", opacity: enviando ? 0.7 : 1, fontFamily: "'Montserrat', sans-serif", marginBottom: 12 }}>
                     {enviando ? "Enviando..." : "Enviar mensaje →"}

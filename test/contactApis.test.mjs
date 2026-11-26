@@ -66,3 +66,72 @@ test("contacto rechaza solicitudes incompletas antes de llamar servicios", async
     globalThis.fetch = originalFetch;
   }
 });
+
+test("contacto exige consentimiento expreso para servicios patrimoniales", async () => {
+  const originalFetch = globalThis.fetch;
+  let called = false;
+  globalThis.fetch = async () => { called = true; throw new Error("unexpected"); };
+  try {
+    const { default: handler } = await import(`../pages/api/contacto.js?consent=${Date.now()}`);
+    const res = responseRecorder();
+    await handler({
+      method: "POST",
+      body: { nombre: "Propietario QA", whatsapp: "2220000000", service: "SELL_PROPERTY" },
+    }, res);
+    assert.equal(res.statusCode, 400);
+    assert.match(res.payload.error, /consentimiento/);
+    assert.equal(called, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("modo QA usa únicamente el destinatario de prueba de Resend", async () => {
+  const originalFetch = globalThis.fetch;
+  const snapshot = {
+    VERCEL_ENV: process.env.VERCEL_ENV,
+    CONTACT_QA_DELIVERY_ENABLED: process.env.CONTACT_QA_DELIVERY_ENABLED,
+    CONTACT_QA_DELIVERY_RECIPIENT: process.env.CONTACT_QA_DELIVERY_RECIPIENT,
+    RESPONDIO_LEAD_SYNC_ENABLED: process.env.RESPONDIO_LEAD_SYNC_ENABLED,
+  };
+  const calls = [];
+  process.env.VERCEL_ENV = "preview";
+  process.env.CONTACT_QA_DELIVERY_ENABLED = "true";
+  process.env.CONTACT_QA_DELIVERY_RECIPIENT = "delivered@resend.dev";
+  delete process.env.RESPONDIO_LEAD_SYNC_ENABLED;
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), init });
+    return new Response(JSON.stringify({ id: "resend-qa-delivery" }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  };
+  try {
+    const { default: handler } = await import(`../pages/api/contacto.js?qa=${Date.now()}`);
+    const res = responseRecorder();
+    await handler({
+      method: "POST",
+      body: {
+        nombre: "QA PRUEBA CONTROLADA",
+        whatsapp: "2220000000",
+        service: "GENERAL_CONTACT",
+        lead_id: LEAD_ID,
+        attribution_id: ATTRIBUTION_ID,
+      },
+    }, res);
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.payload.qa_delivery, true);
+    assert.equal(res.payload.resend_id, "resend-qa-delivery");
+    assert.equal(calls.length, 1);
+    const body = JSON.parse(calls[0].init.body);
+    assert.deepEqual(body.to, ["delivered@resend.dev"]);
+    assert.match(body.subject, /^\[QA PRUEBA CONTROLADA\]/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const [key, value] of Object.entries(snapshot)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});

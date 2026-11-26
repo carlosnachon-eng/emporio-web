@@ -305,7 +305,7 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
   );
 }
 
-export async function getServerSideProps({ params, res }) {
+export async function getServerSideProps({ params, query, res }) {
   const slug = params.zonaTipo;
   const parsed = parsearSlug(slug);
 
@@ -342,7 +342,11 @@ export async function getServerSideProps({ params, res }) {
     return slugificar(p.colonia || "") === zonaSlug || slugificar(p.ciudad || "") === zonaSlug;
   };
 
-  const propiedadesFiltradas = (data || []).filter((p) => coincideOperacion(p) && coincideZona(p));
+  let propiedadesFiltradas = (data || []).filter((p) => coincideOperacion(p) && coincideZona(p));
+  const simularInventarioVacio = process.env.VERCEL_ENV !== "production"
+    && process.env.ENABLE_QA_EMPTY_INVENTORY_PREVIEW === "true"
+    && query?.qa_empty_inventory === "1";
+  if (simularInventarioVacio) propiedadesFiltradas = [];
 
   // Si no hay ninguna propiedad real que cumpla, no indexamos una página
   // vacía — mejor 404 que "thin content" sin valor para Google.

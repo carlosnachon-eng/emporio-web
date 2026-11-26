@@ -3,6 +3,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import FormPrivacyNotice from "../../components/FormPrivacyNotice";
 import { createClient } from "@supabase/supabase-js";
 import { registrarEventoSitio } from "../../lib/siteAnalytics";
 import { createLeadSubmissionContext } from "../../lib/leadAttribution";
@@ -200,6 +201,7 @@ function FormularioContacto({ propiedad, contacto, setContacto, enviando, enviad
             <textarea id="propiedad-mensaje" name="mensaje" placeholder={`Hola, me interesa la propiedad ${propiedad.public_id || ""}...`} value={contacto.mensaje} onChange={e => setContacto(c => ({ ...c, mensaje: e.target.value }))}
               style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1.5px solid #e5e7eb", fontSize: 14, boxSizing: "border-box", minHeight: 80, resize: "vertical", fontFamily: "'Montserrat', sans-serif" }} />
           </div>
+          <FormPrivacyNotice />
           <button onClick={onEnviar} disabled={enviando || !contacto.nombre || !contacto.telefono}
             style={{ width: "100%", background: "#C8102E", color: "#fff", border: "none", borderRadius: 10, padding: "13px", fontWeight: 800, fontSize: 15, cursor: enviando ? "not-allowed" : "pointer", opacity: enviando ? 0.7 : 1, marginBottom: 12, fontFamily: "'Montserrat', sans-serif" }}>
             {enviando ? "Enviando..." : "📩 Enviar mensaje"}

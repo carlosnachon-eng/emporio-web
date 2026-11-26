@@ -58,6 +58,7 @@ No se tocaron Blindaje Legal, Torre Zaia ni otras páginas. Las condiciones come
 ## 4. Riesgos y controles
 
 - **Atribución:** se usa `sessionStorage`, con caducidad máxima de 24 horas y limpieza del identificador legado de `localStorage`. Bloquear el almacenamiento reduce la continuidad, pero no impide crear el `lead_id` del envío.
+- **Prueba de inventario vacío:** sólo en entornos no productivos, `ENABLE_QA_EMPTY_INVENTORY_PREVIEW=true` permite usar `?qa_empty_inventory=1` para comprobar visualmente el estado vacío de una categoría comercial estable. La condición está bloqueada cuando `VERCEL_ENV=production`.
 - **WhatsApp:** el identificador sólo llega al sistema comercial si la persona envía el mensaje; un clic no se reclasifica como conversación.
 - **Respond.io:** el endpoint y los nombres reales de campos deben validarse antes de activar el adaptador. La integración falla de forma abierta y no bloquea el formulario.
 - **Categorías sin inventario:** mantener 200 estabiliza la URL, pero exige una revisión editorial y comercial periódica para que el contenido siga siendo útil.

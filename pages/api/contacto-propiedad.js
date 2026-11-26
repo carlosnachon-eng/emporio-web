@@ -9,6 +9,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { capturePropertyLeadPilot } from "../../lib/lead-engine-pilot/property-capture.mjs";
 import { prepareLeadEnvelope, syncLeadToRespondio } from "../../lib/leadLifecycle.mjs";
+import { resolveContactDelivery } from "../../lib/contactDelivery.mjs";
 
 const supabasePublic = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -73,7 +74,8 @@ export default async function handler(req, res) {
       }).catch(() => ({ status: "failed_open" }))
     : Promise.resolve({ status: "skipped_current_request_not_stored" });
 
-  const subject = `🏠 Interesado en: ${propiedad_titulo || propiedad_id || "una propiedad"}`;
+  const delivery = resolveContactDelivery(process.env);
+  const subject = `${delivery.subjectPrefix}🏠 Interesado en: ${propiedad_titulo || propiedad_id || "una propiedad"}`;
 
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f9f9; border-radius: 12px;">
@@ -112,7 +114,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           from: "Emporio Web <cobros@emporioinmobiliario.com.mx>",
-          to: ["ventas@emporioinmobiliario.mx"],
+          to: delivery.recipients,
           subject,
           html,
         }),
@@ -145,6 +147,7 @@ export default async function handler(req, res) {
       success: true,
       resendId: data.id,
       lead_id: lead.leadId,
+      ...(delivery.isQa ? { qa_delivery: true } : {}),
     });
   } catch (error) {
     console.error("Excepción al enviar correo:", error.message);
