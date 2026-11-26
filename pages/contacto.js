@@ -3,6 +3,7 @@ import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
+import { createLeadSubmissionContext } from "../lib/leadAttribution";
 
 const CSS = `
 * { box-sizing: border-box; }
@@ -27,9 +28,10 @@ export default function Contacto() {
     setEnviando(true);
     setErrorEnvio("");
     let envioCompletado = false;
+    const leadContext = createLeadSubmissionContext();
 
     try {
-      const respuesta = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, asunto: "Contacto desde el sitio web" }) });
+      const respuesta = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, ...leadContext, asunto: "Contacto desde el sitio web", landing_path: window.location.pathname, service: "GENERAL_CONTACT" }) });
       if (!respuesta.ok) {
         setErrorEnvio("No pudimos enviar tu mensaje. Inténtalo nuevamente o escríbenos por WhatsApp.");
         registrarEventoSitio("site_form_error", {
@@ -41,10 +43,15 @@ export default function Contacto() {
         return;
       }
 
+      const resultado = await respuesta.json().catch(() => ({}));
       registrarEventoSitio("site_form_submit", {
         contexto: "contacto",
         tipo_formulario: "contacto_general",
         ruta: "/contacto",
+        form_id: "contacto_general",
+        lead_id: resultado.lead_id || leadContext.lead_id,
+        attribution_id: leadContext.attribution_id,
+        lead_stage: "form_submitted",
       });
       envioCompletado = true;
       setEnviado(true);

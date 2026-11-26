@@ -72,6 +72,35 @@ const GUIAS_RELACIONADAS = {
   },
 };
 
+const LANDINGS_COMERCIALES = {
+  "casas-en-venta-puebla": {
+    title: "Casas en venta en Puebla | Opciones disponibles | Emporio",
+    description:
+      "Consulta casas en venta en Puebla y su zona metropolitana. Compara ubicación, precio y características del inventario disponible con atención de Emporio.",
+    eyebrow: "Compra de casa en Puebla",
+    heading: "Casas en venta en Puebla y zona metropolitana",
+    intro:
+      "Explora casas disponibles para compra y revisa sus características, ubicación y precio. Si buscas una zona o presupuesto específico, nuestro equipo puede ayudarte a identificar opciones vigentes.",
+    related: [
+      { href: "/departamentos-en-venta-puebla", label: "Ver departamentos en venta" },
+      { href: "/propiedades", label: "Consultar todo el inventario" },
+    ],
+  },
+  "departamentos-en-venta-puebla": {
+    title: "Departamentos en venta en Puebla | Opciones disponibles | Emporio",
+    description:
+      "Consulta departamentos en venta en Puebla, Cholula y zona metropolitana. Compara ubicación, precio y características del inventario disponible.",
+    eyebrow: "Compra de departamento en Puebla",
+    heading: "Departamentos en venta en Puebla y zona metropolitana",
+    intro:
+      "Compara departamentos disponibles para compra en Puebla, Cholula y zonas cercanas. Revisa información de cada inmueble y solicita apoyo para confirmar disponibilidad o agendar una visita.",
+    related: [
+      { href: "/casas-en-venta-puebla", label: "Ver casas en venta" },
+      { href: "/propiedades", label: "Consultar todo el inventario" },
+    ],
+  },
+};
+
 const CIUDADES_ZONA_METROPOLITANA_PUEBLA = new Set([
   "puebla",
   "san-andres-cholula",
@@ -107,16 +136,17 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
   const tituloBase = `${tipoPlural} en ${operacionTexto} en ${zonaTexto} — Emporio Inmobiliario`;
   const alcanceTexto = slugActual.endsWith("-puebla") ? "Puebla y zonas cercanas" : zonaTexto;
   const descBase = `Explora ${propiedades.length} ${propiedades.length === 1 ? "opción disponible" : "opciones disponibles"} de ${tipoPluralMinusculas} en ${operacionTexto} en ${alcanceTexto}, con información y atención de Emporio Inmobiliario.`;
-  const tituloSEO = slugActual === "departamentos-en-venta-puebla"
+  const landingComercial = LANDINGS_COMERCIALES[slugActual];
+  const tituloSEO = landingComercial?.title || (slugActual === "departamentos-en-venta-puebla"
     ? "Departamentos en venta en Puebla | Precios y opciones | Emporio"
     : slugActual === "departamentos-en-renta-puebla"
       ? "Departamentos en renta en Puebla | Opciones disponibles | Emporio"
-      : tituloBase;
-  const descSEO = slugActual === "departamentos-en-venta-puebla"
+      : tituloBase);
+  const descSEO = landingComercial?.description || (slugActual === "departamentos-en-venta-puebla"
     ? "Departamentos en venta en Puebla y Cholula. Compara precios, ubicación y opciones en preventa o entrega inmediata con inventario actualizado."
     : slugActual === "departamentos-en-renta-puebla"
       ? "Departamentos en renta en Puebla, Cholula y zona metropolitana. Consulta inventario actualizado, precios y ubicaciones y agenda una visita."
-      : descBase;
+      : descBase);
   const canonicalUrl = `https://www.emporioinmobiliario.com.mx/${slugActual}`;
   const imagenSocial = "https://www.emporioinmobiliario.com.mx/logo.png";
   const guiaRelacionada = GUIAS_RELACIONADAS[slugActual];
@@ -144,6 +174,17 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
       url: `https://www.emporioinmobiliario.com.mx/propiedades/${p.slug}`,
     })),
   };
+  const collectionPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${canonicalUrl}#collection`,
+    name: landingComercial?.heading || `${tipoPlural} en ${operacionTexto} en ${zonaTexto}`,
+    description: descSEO,
+    url: canonicalUrl,
+    isPartOf: { "@id": "https://www.emporioinmobiliario.com.mx/#website" },
+    mainEntity: { "@id": `${canonicalUrl}#itemlist` },
+  };
+  itemListSchema["@id"] = `${canonicalUrl}#itemlist`;
 
   return (
     <>
@@ -164,13 +205,19 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
         <link rel="canonical" href={canonicalUrl} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageSchema) }} />
       </Head>
       <div style={{ minHeight: "100vh", background: "#fafafa", fontFamily: "'Montserrat', sans-serif" }}>
         <Navbar />
 
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }}>
+          {landingComercial?.eyebrow && (
+            <p style={{ color: "#C8102E", fontSize: 12, fontWeight: 800, letterSpacing: 1, textTransform: "uppercase", margin: "0 0 8px" }}>
+              {landingComercial.eyebrow}
+            </p>
+          )}
           <h1 style={{ fontSize: 28, fontWeight: 800, color: "#1a1a2e", margin: "0 0 8px" }}>
-            {tipoPlural} en {operacionTexto} en {zonaTexto}
+            {landingComercial?.heading || `${tipoPlural} en ${operacionTexto} en ${zonaTexto}`}
           </h1>
           <p style={{ fontSize: 14, color: "#6b7280", margin: "0 0 28px" }}>
             {propiedades.length} {propiedades.length === 1 ? "propiedad encontrada" : "propiedades encontradas"} · Emporio Inmobiliario
@@ -178,13 +225,14 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
 
           <section aria-label="Información de disponibilidad" style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 14, padding: "18px 20px", marginBottom: 26 }}>
             <p style={{ color: "#374151", fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              Revisa inmuebles activos y compara ubicación, precio y características antes de agendar una visita.
+              {landingComercial?.intro || "Revisa inmuebles activos y compara ubicación, precio y características antes de agendar una visita."}
               {precioMinimo && precioMaximo ? ` El inventario publicado actualmente se encuentra entre ${fmt(precioMinimo)} y ${fmt(precioMaximo)}.` : ""}
             </p>
           </section>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 20 }}>
-            {propiedades.map((p) => (
+          {propiedades.length > 0 ? (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 20 }}>
+              {propiedades.map((p) => (
               <Link key={p.public_id} href={`/propiedades/${p.slug}`} style={{ textDecoration: "none" }}>
                 <article style={{ background: "#fff", borderRadius: 16, overflow: "hidden", boxShadow: "0 1px 4px rgba(0,0,0,0.08)", height: "100%" }}>
                   <div style={{ height: 170, background: "#f3f4f6" }}>
@@ -209,8 +257,29 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
                   </div>
                 </article>
               </Link>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <section aria-label="Inventario sin disponibilidad" style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 16, padding: "28px 22px", textAlign: "center" }}>
+              <h2 style={{ color: "#1a1a2e", fontSize: 20, margin: "0 0 10px" }}>No hay opciones publicadas en este momento</h2>
+              <p style={{ color: "#6b7280", fontSize: 14, lineHeight: 1.7, margin: "0 auto 18px", maxWidth: 660 }}>
+                El inventario cambia conforme se confirman nuevas propiedades. Compártenos qué buscas para revisar disponibilidad y alternativas vigentes.
+              </p>
+              <Link href="/contacto" style={{ display: "inline-block", background: "#C8102E", color: "#fff", padding: "11px 18px", borderRadius: 9, fontWeight: 800, fontSize: 14, textDecoration: "none" }}>
+                Solicitar opciones disponibles
+              </Link>
+            </section>
+          )}
+
+          {landingComercial?.related?.length > 0 && (
+            <nav aria-label="Opciones de compra relacionadas" style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 24 }}>
+              {landingComercial.related.map((item) => (
+                <Link key={item.href} href={item.href} style={{ color: "#C8102E", fontSize: 14, fontWeight: 700 }}>
+                  {item.label} →
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <section style={{ marginTop: 34, padding: "24px 22px", background: "#111827", borderRadius: 16, color: "#fff" }}>
             <h2 style={{ fontSize: 20, margin: "0 0 10px" }}>¿Quieres comparar opciones con un especialista?</h2>
@@ -277,7 +346,8 @@ export async function getServerSideProps({ params, res }) {
 
   // Si no hay ninguna propiedad real que cumpla, no indexamos una página
   // vacía — mejor 404 que "thin content" sin valor para Google.
-  if (propiedadesFiltradas.length === 0) {
+  const esLandingComercialEstable = Boolean(LANDINGS_COMERCIALES[slug]);
+  if (propiedadesFiltradas.length === 0 && !esLandingComercialEstable) {
     res.statusCode = 404;
     return { notFound: true };
   }
@@ -287,7 +357,7 @@ export async function getServerSideProps({ params, res }) {
   // reconstruirlo a mano desde el slug.
   const zonaTexto = zonaSlug === "puebla"
     ? "Puebla"
-    : propiedadesFiltradas[0].colonia || propiedadesFiltradas[0].ciudad || zonaSlug;
+    : propiedadesFiltradas[0]?.colonia || propiedadesFiltradas[0]?.ciudad || zonaSlug;
   const operacionTexto = operacion === "sale" ? "venta" : "renta";
 
   const propiedades = propiedadesFiltradas.map((p) => ({

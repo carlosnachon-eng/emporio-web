@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  createLeadSubmissionContext,
+  readLeadAttribution,
+  UUID_PATTERN,
+} from "../lib/leadAttribution.js";
+
+function memoryStorage() {
+  const values = new Map();
+  return {
+    getItem: (key) => values.get(key) || null,
+    setItem: (key, value) => values.set(key, value),
+  };
+}
+
+test("conserva first touch y actualiza last touch sin datos personales", () => {
+  const storage = memoryStorage();
+  const first = readLeadAttribution({
+    location: { pathname: "/casas-en-venta-puebla", search: "?utm_source=google&utm_medium=cpc&utm_campaign=ventas" },
+    documentRef: { referrer: "https://www.google.com/search?q=persona%40example.com" },
+    storage,
+    now: "2026-11-01T12:00:00.000Z",
+  });
+  const second = readLeadAttribution({
+    location: { pathname: "/contacto", search: "" },
+    documentRef: { referrer: "https://www.emporioinmobiliario.com.mx/casas-en-venta-puebla" },
+    storage,
+    now: "2026-11-01T12:05:00.000Z",
+  });
+
+  assert.equal(second.attribution_id, first.attribution_id);
+  assert.equal(second.first_touch.landing_path, "/casas-en-venta-puebla");
+  assert.equal(second.first_touch.referrer, "https://www.google.com/search");
+  assert.equal(second.last_touch.landing_path, "/contacto");
+  assert.equal(JSON.stringify(second).includes("@"), false);
+});
+
+test("genera un lead_id nuevo por envío", () => {
+  const options = {
+    location: { pathname: "/administracion", search: "" },
+    documentRef: { referrer: "" },
+    storage: memoryStorage(),
+  };
+  const context = createLeadSubmissionContext(options);
+  assert.match(context.lead_id, UUID_PATTERN);
+  assert.match(context.attribution_id, UUID_PATTERN);
+});

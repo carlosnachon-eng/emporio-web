@@ -8,6 +8,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { capturePropertyLeadPilot } from "../../lib/lead-engine-pilot/property-capture.mjs";
+import { prepareLeadEnvelope, syncLeadToRespondio } from "../../lib/leadLifecycle.mjs";
 
 const supabasePublic = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -22,6 +23,8 @@ export default async function handler(req, res) {
   if (!nombre || !telefono) {
     return res.status(400).json({ error: "Faltan campos requeridos (nombre y teléfono)" });
   }
+
+  const lead = prepareLeadEnvelope(req.body);
 
   // Guardar el registro en Supabase. Esto corre antes del envío de correo
   // y no bloquea ni cancela el flujo si llegara a fallar — lo importante
@@ -54,6 +57,10 @@ export default async function handler(req, res) {
     ? capturePropertyLeadPilot({
         env: process.env,
         input: {
+          submissionId: lead.leadId,
+          attributionId: lead.attributionId,
+          firstTouch: lead.firstTouch,
+          lastTouch: lead.lastTouch,
           email,
           phone: telefono,
           propertyPublicId: propiedad_id,
@@ -77,6 +84,7 @@ export default async function handler(req, res) {
       <div style="background: #fff; border-radius: 8px; padding: 24px; border: 1px solid #f0f0f0;">
         <p style="margin: 0 0 10px;"><strong>Propiedad:</strong> ${propiedad_titulo || "—"}</p>
         <p style="margin: 0 0 10px;"><strong>ID:</strong> ${propiedad_id || "—"}</p>
+        <p style="margin: 0 0 10px;"><strong>Lead ID:</strong> ${lead.leadId}</p>
         <hr style="border: none; border-top: 1px solid #f0f0f0; margin: 14px 0;" />
         <p style="margin: 0 0 10px;"><strong>Nombre:</strong> ${nombre}</p>
         <p style="margin: 0 0 10px;"><strong>Teléfono:</strong> <a href="https://wa.me/52${(telefono || "").replace(/\D/g, "")}">${telefono}</a></p>
@@ -120,8 +128,24 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: data.message || `Resend error ${response.status}` });
     }
 
+    const respondio = await syncLeadToRespondio({
+      env: process.env,
+      lead,
+      contact: {
+        name: nombre,
+        phone: telefono,
+        email,
+        service: `PROPERTY_INTEREST:${propiedad_id || "UNKNOWN"}`,
+      },
+    }).catch(() => ({ status: "failed_open" }));
+
     console.log("Correo enviado correctamente, id de Resend:", data.id);
-    return res.status(200).json({ success: true, resendId: data.id });
+    return res.status(200).json({
+      success: true,
+      resendId: data.id,
+      lead_id: lead.leadId,
+      respondio: respondio.status,
+    });
   } catch (error) {
     console.error("Excepción al enviar correo:", error.message);
     return res.status(500).json({ error: error.message });

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
+import { createLeadId, readLeadAttribution } from "../lib/leadAttribution";
 
 const RUTAS_EXCLUIDAS = ["/verificar", "/verificar-carta"];
 
@@ -66,6 +67,7 @@ export default function SiteAnalytics() {
     const formulario = tipoFormulario(ruta);
     const plaza = ruta === "/vender-propiedad-veracruz" ? "VERACRUZ" : ruta === "/vender-propiedad-puebla" ? "PUEBLA" : "";
     const campaign = new URLSearchParams(window.location.search).get("utm_campaign") || "";
+    const attribution = readLeadAttribution();
 
     if (plaza) registrarEventoSitio("site_page_view", { contexto, ruta, plaza, servicio:"SELL_PROPERTY", source:"website", campaign });
     if (/^\/propiedades\/[^/]+$/.test(ruta)) registrarEventoSitio("site_property_view", { contexto, ruta });
@@ -75,11 +77,25 @@ export default function SiteAnalytics() {
       if (!anchor) return;
       const clasificacion = clasificarEnlace(anchor, ruta);
       if (!clasificacion) return;
+      let leadId = "";
+      if (clasificacion.evento === "site_whatsapp_click") {
+        leadId = createLeadId();
+        try {
+          const whatsappUrl = new URL(anchor.href);
+          const message = whatsappUrl.searchParams.get("text") || "Hola, quiero información de Emporio Inmobiliario";
+          const baseMessage = message.split(/\n\nReferencia:\s*[0-9a-f-]+/i)[0];
+          whatsappUrl.searchParams.set("text", `${baseMessage}\n\nReferencia: ${leadId}`);
+          anchor.href = whatsappUrl.toString();
+        } catch {
+          // El clic sigue funcionando aunque el enlace no pueda enriquecerse.
+        }
+      }
       registrarEventoSitio(clasificacion.evento, {
         contexto,
         destino: clasificacion.destino,
         ubicacion: anchor.closest("nav") ? "navegacion" : anchor.closest("footer") ? "footer" : anchor.dataset.proyectoCta ? anchor.dataset.proyectoCta.slice(0,100) : anchor.getAttribute("aria-label") ? "elemento_etiquetado" : "contenido",
         ruta,
+        ...(leadId ? { lead_id: leadId, attribution_id: attribution.attribution_id, lead_stage: "click" } : {}),
       });
     };
     const focus = (event) => {

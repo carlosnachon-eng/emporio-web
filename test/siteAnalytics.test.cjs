@@ -63,3 +63,23 @@ test("ignora eventos no autorizados", async () => {
   assert.equal(eventos.length, 0);
 });
 
+test("acepta identificadores anónimos y descarta PII en el embudo", async () => {
+  const { registrarEventoSitio } = await cargarAnalytics();
+  const eventos = prepararVentana();
+
+  registrarEventoSitio("site_form_submit", {
+    contexto: "administracion_inmuebles",
+    ruta: "/administracion",
+    lead_id: "123e4567-e89b-42d3-a456-426614174000",
+    attribution_id: "123e4567-e89b-42d3-a456-426614174001",
+    lead_stage: "form_submitted",
+    email: "persona@example.com",
+    telefono: "2221234567",
+  });
+
+  assert.equal(eventos.length, 1);
+  assert.equal(eventos[0][2].lead_stage, "form_submitted");
+  assert.equal(eventos[0][2].email, undefined);
+  assert.equal(eventos[0][2].telefono, undefined);
+});
+

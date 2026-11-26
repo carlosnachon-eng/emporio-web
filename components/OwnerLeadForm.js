@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
+import { createLeadSubmissionContext } from "../lib/leadAttribution";
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const INITIAL = {
@@ -33,6 +34,7 @@ export default function OwnerLeadForm({ config, requestedScenario = "opinion_val
   const submit = async (event) => {
     event.preventDefault();
     setStatus("sending");
+    const leadContext = createLeadSubmissionContext();
     const utm = readUtm(window.location.search);
     const payload = {
       nombre: clean(form.nombre, 120),
@@ -50,6 +52,7 @@ export default function OwnerLeadForm({ config, requestedScenario = "opinion_val
       source: "website",
       campaign: utm.utm_campaign,
       landing_path: clean(window.location.pathname || config.landingPath, 180),
+      ...leadContext,
       ...utm,
     };
     const analytics = {
@@ -68,9 +71,17 @@ export default function OwnerLeadForm({ config, requestedScenario = "opinion_val
         body: JSON.stringify(payload),
       });
       if (!response.ok) throw new Error("send_error");
+      const result = await response.json().catch(() => ({}));
       setStatus("sent");
-      registrarEventoSitio("site_form_submit", analytics);
-      registrarEventoSitio(config.conversionEvent, analytics);
+      const conversionAnalytics = {
+        ...analytics,
+        form_id: "opinion_valor_propietario",
+        lead_id: result.lead_id || leadContext.lead_id,
+        attribution_id: leadContext.attribution_id,
+        lead_stage: "form_submitted",
+      };
+      registrarEventoSitio("site_form_submit", conversionAnalytics);
+      registrarEventoSitio(config.conversionEvent, conversionAnalytics);
     } catch {
       setStatus("error");
       registrarEventoSitio("site_form_error", { ...analytics, estado: "send_error" });

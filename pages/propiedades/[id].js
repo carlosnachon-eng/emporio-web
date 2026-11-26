@@ -5,6 +5,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { createClient } from "@supabase/supabase-js";
 import { registrarEventoSitio } from "../../lib/siteAnalytics";
+import { createLeadSubmissionContext } from "../../lib/leadAttribution";
 import { generarSlugPropiedad, construirSeoPropiedad, construirSchemaPropiedad } from "../../lib/propertySeo";
 
 const supabasePublic = createClient(
@@ -347,10 +348,16 @@ export default function PropiedadDetalle({ propiedad, eliminada = false }) {
     setErrorEnvio(null);
     let envioCompletado = false;
     try {
+      const leadContext = createLeadSubmissionContext();
       const res = await fetch("/api/contacto-propiedad", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contacto, propiedad_id: propiedad.public_id, propiedad_titulo: propiedad.titulo }),
+        body: JSON.stringify({
+          ...contacto,
+          propiedad_id: propiedad.public_id,
+          propiedad_titulo: propiedad.titulo,
+          ...leadContext,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -366,6 +373,10 @@ export default function PropiedadDetalle({ propiedad, eliminada = false }) {
           contexto: "detalle_propiedad",
           tipo_formulario: "interes_propiedad",
           ruta: window.location.pathname,
+          form_id: "property_interest",
+          lead_id: data.lead_id || leadContext.lead_id,
+          attribution_id: leadContext.attribution_id,
+          lead_stage: "form_submitted",
         });
         envioCompletado = true;
         setEnviado(true);

@@ -11,8 +11,8 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${PAGE_URL}#service`,
-  name: "Administración de propiedades en Puebla",
-  serviceType: "Administración de propiedades e inmuebles en renta",
+  name: "Administración de propiedades y rentas en Puebla",
+  serviceType: "Administración de propiedades e inmuebles destinados a renta",
   url: PAGE_URL,
   image: SOCIAL_IMAGE,
   provider: {
@@ -54,10 +54,10 @@ export default function Administracion() {
   return (
     <>
       <Head>
-        <title>Administración de Propiedades en Puebla | Emporio</title>
+        <title>Administración de Propiedades y Rentas en Puebla | Emporio</title>
         <meta
           name="description"
-          content="Administramos casas, departamentos, locales y bodegas en Puebla: cobranza, mantenimiento, reportes y atención al inquilino. Honorarios del 10%."
+          content="Administración de propiedades y rentas en Puebla para propietarios: cobranza, mantenimiento, reportes y atención al inquilino con seguimiento de Emporio."
         />
         <meta
           name="keywords"
@@ -65,11 +65,11 @@ export default function Administracion() {
         />
         <meta
           property="og:title"
-          content="Administración de Propiedades en Puebla | Emporio"
+          content="Administración de Propiedades y Rentas en Puebla | Emporio"
         />
         <meta
           property="og:description"
-          content="Administramos casas, departamentos, locales y bodegas en Puebla: cobranza, mantenimiento, reportes y atención al inquilino. Honorarios del 10%."
+          content="Administración de propiedades y rentas en Puebla para propietarios: cobranza, mantenimiento, reportes y atención al inquilino con seguimiento de Emporio."
         />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:type" content="website" />
@@ -85,11 +85,11 @@ export default function Administracion() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Administración de Propiedades en Puebla | Emporio"
+          content="Administración de Propiedades y Rentas en Puebla | Emporio"
         />
         <meta
           name="twitter:description"
-          content="Administramos casas, departamentos, locales y bodegas en Puebla: cobranza, mantenimiento, reportes y atención al inquilino. Honorarios del 10%."
+          content="Administración de propiedades y rentas en Puebla para propietarios: cobranza, mantenimiento, reportes y atención al inquilino con seguimiento de Emporio."
         />
         <meta name="twitter:image" content={SOCIAL_IMAGE} />
         <meta

@@ -1,3 +1,5 @@
+import { prepareLeadEnvelope, syncLeadToRespondio } from "../../lib/leadLifecycle.mjs";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -8,6 +10,7 @@ export default async function handler(req, res) {
   }
 
   const subject = asunto || "Nuevo contacto desde emporioinmobiliario.com.mx";
+  const lead = prepareLeadEnvelope(req.body);
 
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f9f9; border-radius: 12px;">
@@ -31,6 +34,7 @@ export default async function handler(req, res) {
         ${precio_esperado ? `<p style="margin: 0 0 10px;"><strong>Precio esperado:</strong> ${precio_esperado}</p>` : ""}
         ${landing_path ? `<p style="margin: 0 0 10px;"><strong>Landing:</strong> ${landing_path}</p>` : ""}
         ${source || campaign || utm_source ? `<p style="margin: 0 0 10px;"><strong>Origen:</strong> ${[source, campaign || utm_campaign, utm_source, utm_medium, utm_term, utm_content].filter(Boolean).join(" · ")}</p>` : ""}
+        <p style="margin: 0 0 10px;"><strong>Lead ID:</strong> ${lead.leadId}</p>
       </div>
       <div style="text-align: center; margin-top: 28px;">
         <a href="https://wa.me/52${(whatsapp || "").replace(/\D/g, "")}" style="background: #25d366; color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px;">
@@ -60,7 +64,13 @@ export default async function handler(req, res) {
 
     const data = await response.json();
     if (!response.ok) return res.status(400).json({ error: data.message || "Error al enviar" });
-    return res.status(200).json({ success: true });
+    const respondio = await syncLeadToRespondio({
+      env: process.env,
+      lead,
+      contact: { name: nombre, phone: whatsapp, email, service: service || operacion || "GENERAL_CONTACT" },
+      fetchImpl: fetch,
+    }).catch(() => ({ status: "failed_open" }));
+    return res.status(200).json({ success: true, lead_id: lead.leadId, respondio: respondio.status });
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }

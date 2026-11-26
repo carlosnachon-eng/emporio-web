@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import { registrarEventoSitio } from "../../lib/siteAnalytics";
+import { createLeadSubmissionContext } from "../../lib/leadAttribution";
 import styles from "./AdministrationExperience.module.css";
 
 const WHATSAPP_URL =
@@ -306,6 +308,7 @@ export default function AdministrationExperience() {
     submissionActive.current = true;
     setStatus("sending");
     let submissionCompleted = false;
+    const leadContext = createLeadSubmissionContext();
 
     try {
       const response = await fetch("/api/contacto", {
@@ -320,15 +323,23 @@ export default function AdministrationExperience() {
           comentarios: form.comentarios,
           asunto: "Solicitud de asesoría — Administración de inmuebles",
           operacion: "Administración de inmueble",
+          service: "PROPERTY_MANAGEMENT",
+          landing_path: "/administracion",
+          ...leadContext,
         }),
       });
 
       if (!response.ok) throw new Error("No fue posible enviar la solicitud.");
+      const result = await response.json().catch(() => ({}));
 
       registrarEventoSitio("site_form_submit", {
         contexto: "administracion_inmuebles",
         tipo_formulario: "asesoria_administracion",
         ruta: "/administracion",
+        form_id: "asesoria_administracion",
+        lead_id: result.lead_id || leadContext.lead_id,
+        attribution_id: leadContext.attribution_id,
+        lead_stage: "form_submitted",
       });
       submissionCompleted = true;
       setStatus("success");
@@ -353,11 +364,12 @@ export default function AdministrationExperience() {
         <section className={styles.hero}>
           <div className={`${styles.container} ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
-              <p className={styles.heroEyebrow}>Administración de propiedades en Puebla</p>
-              <h1>Administración de propiedades en Puebla, <span>sin complicaciones</span></h1>
+              <p className={styles.heroEyebrow}>Administración de propiedades y rentas en Puebla</p>
+              <h1>Administración de propiedades y rentas en Puebla, <span>con seguimiento profesional</span></h1>
               <p className={styles.heroLead}>
-                Gestionamos cobranza, mantenimiento, reportes y atención al inquilino
-                para que tu propiedad opere con orden y tú recuperes tiempo.
+                Si quieres delegar la operación cotidiana de tu inmueble, coordinamos
+                cobranza, mantenimiento, reportes y atención al inquilino para que tomes
+                decisiones con información clara.
               </p>
               <div className={styles.heroActions}>
                 <a className={styles.primaryButton} href="#asesoria">
@@ -389,6 +401,21 @@ export default function AdministrationExperience() {
                   <span>Cobranza, documentación y atención en un solo servicio.</span>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.softSection} aria-label="Diferencia entre administración de propiedades y condominios">
+          <div className={styles.container}>
+            <SectionHeading
+              eyebrow="El servicio correcto para cada necesidad"
+              title="Administración de una propiedad no es lo mismo que administrar un condominio."
+              text="Esta página está dirigida a propietarios que desean delegar la renta y operación cotidiana de una casa, departamento, local o bodega."
+            />
+            <div style={{ textAlign: "center" }}>
+              <Link href="/administracion-de-condominios-puebla" className={styles.secondaryButton}>
+                Conocer administración de condominios
+              </Link>
             </div>
           </div>
         </section>
