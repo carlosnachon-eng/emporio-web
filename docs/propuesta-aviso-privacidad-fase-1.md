@@ -42,11 +42,9 @@ La información utilizada para analítica se limitará a los datos necesarios pa
 
 ### 5. Finalidades secundarias
 
-De manera adicional, Emporio podrá enviar comunicaciones promocionales sobre propiedades, servicios inmobiliarios, novedades y oportunidades comerciales.
+En esta fase, Emporio no utilizará los datos recabados mediante estos formularios para campañas promocionales independientes de la solicitud original.
 
-La persona titular podrá oponerse a estas finalidades o retirar su consentimiento en cualquier momento, sin que ello afecte la atención de sus solicitudes o los servicios contratados.
-
-El sitio deberá ofrecer un mecanismo separado para aceptar o rechazar estas finalidades cuando corresponda.
+Si posteriormente Emporio decide utilizar los datos para enviar comunicaciones promocionales sobre propiedades, servicios inmobiliarios, novedades u oportunidades comerciales, implementará previamente el mecanismo de consentimiento u oposición que legalmente corresponda y actualizará este aviso cuando resulte necesario.
 
 ### 6. Consentimiento
 
@@ -102,11 +100,11 @@ Los cambios sustanciales se comunicarán mediante la publicación de la versión
 
 Para dudas sobre privacidad o tratamiento de datos: administracion@emporioinmobiliario.com.mx y 222 257 3237.
 
-## Decisiones que requiere Jurídico/Dirección
+## Validaciones operativas previas a publicación
 
-1. Incorporar el plazo aprobado de 12 meses para prospectos sin relación contractual en la política interna de conservación y eliminación, incluyendo el criterio operativo de “última interacción comercial relevante”.
-2. Definir plazos por sistema para correos, formularios, Supabase, respaldos y expedientes contractuales.
-3. Confirmar la lista y carácter jurídico de los proveedores tecnológicos utilizados como encargados o terceros.
-4. Validar la modalidad de consentimiento de cada formulario y el texto para datos patrimoniales.
-5. Confirmar el procedimiento, tiempos y responsable interno para solicitudes ARCO.
-6. Determinar si se requiere un mecanismo separado de consentimiento para analítica y almacenamiento técnico.
+1. Aplicar el plazo aprobado de 12 meses para prospectos sin relación contractual en la política interna de conservación y eliminación, incluyendo el criterio operativo de “última interacción comercial relevante”.
+2. Completar el inventario de plazos y controles por sistema para correos, formularios, Supabase, respaldos y expedientes contractuales, sin asumir que existe eliminación automática.
+3. Confirmar contractualmente el carácter de cada proveedor tecnológico como encargado o, en su caso, responsable independiente.
+4. Verificar con Jurídico la modalidad de consentimiento de cada formulario y el texto aplicable a datos financieros o patrimoniales.
+5. Mantener a Administración como área receptora de solicitudes ARCO y someter las respuestas y excepciones legales a revisión de Jurídico.
+6. Determinar si la analítica y el almacenamiento técnico requieren mecanismos adicionales de información, consentimiento u oposición.
