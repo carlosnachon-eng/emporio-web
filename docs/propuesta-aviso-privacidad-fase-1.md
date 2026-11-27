@@ -2,7 +2,7 @@
 
 > **Borrador para revisión jurídica. No publicar sin autorización de Dirección.**
 >
-> Esta propuesta incorpora la trazabilidad comercial de la Fase 1. Los plazos de conservación de prospectos y expedientes marcados como **por confirmar** deben validarse con Dirección y asesoría jurídica antes de sustituir el aviso vigente.
+> Esta propuesta incorpora la trazabilidad comercial de la Fase 1. Los plazos de conservación de expedientes que permanezcan marcados como **por confirmar** deben validarse con Dirección y asesoría jurídica antes de sustituir el aviso vigente.
 
 ## Aviso de privacidad integral — texto propuesto
 
@@ -34,27 +34,29 @@ La atribución de navegación se guarda en `sessionStorage`, no en almacenamient
 
 ### 4. Finalidades primarias
 
-Los datos serán tratados para:
+Los datos personales serán utilizados para atender y dar seguimiento a solicitudes de información, compra, venta, arrendamiento, administración de inmuebles y Opiniones de Valor; contactar a los interesados; coordinar visitas y propuestas; y, cuando corresponda, integrar expedientes, formalizar contratos y cumplir las obligaciones derivadas de los servicios contratados.
 
-- Atender solicitudes de información y contactar a la persona solicitante.
-- Identificar el inmueble, servicio y plaza relacionados con la solicitud.
-- Dar seguimiento a solicitudes de compra, venta, renta, administración u Opinión de Valor.
-- Coordinar visitas, evaluaciones, propuestas, documentación y etapas contractuales cuando corresponda.
-- Investigar candidatos, elaborar contratos, administrar cobranza, reportes o incidencias cuando el servicio contratado lo requiera.
-- Evitar envíos duplicados, diagnosticar errores y mantener la seguridad de los formularios.
-- Medir, mediante datos técnicos y seudónimos, qué páginas y fuentes generan clics, formularios, conversaciones, prospectos calificados u operaciones cerradas.
+Asimismo, Emporio podrá registrar información técnica y seudónima para identificar el origen comercial de las solicitudes, prevenir duplicidades, mantener la seguridad de sus sistemas, evaluar la efectividad de sus canales de captación y mejorar la atención comercial.
 
-La medición analítica no debe recibir nombres, correos, teléfonos, mensajes libres ni documentos de las personas solicitantes.
+La información utilizada para analítica se limitará a los datos necesarios para dichas finalidades.
 
 ### 5. Finalidades secundarias
 
-Con consentimiento cuando resulte aplicable, Emporio podrá utilizar los datos de contacto para enviar información sobre inmuebles, servicios o contenidos relacionados. La persona titular puede oponerse o retirar su consentimiento mediante los datos de contacto indicados en este aviso, sin afectar la atención de una solicitud ya iniciada.
+De manera adicional, Emporio podrá enviar comunicaciones promocionales sobre propiedades, servicios inmobiliarios, novedades y oportunidades comerciales.
+
+La persona titular podrá oponerse a estas finalidades o retirar su consentimiento en cualquier momento, sin que ello afecte la atención de sus solicitudes o los servicios contratados.
+
+El sitio deberá ofrecer un mecanismo separado para aceptar o rechazar estas finalidades cuando corresponda.
 
 ### 6. Consentimiento
 
-Cuando el formulario únicamente recabe datos de identificación y contacto para responder una consulta, el aviso se pondrá a disposición antes del envío y el consentimiento podrá manifestarse mediante el propio envío, salvo que la legislación aplicable exija una forma distinta.
+Emporio pondrá a disposición de las personas titulares el aviso de privacidad antes de recabar sus datos personales.
 
-Cuando la solicitud incluya información patrimonial o financiera —por ejemplo, datos de una propiedad, precio esperado, administración, venta o renta— Emporio solicitará una manifestación expresa antes del envío.
+Para consultas comerciales ordinarias que requieran datos de identificación y contacto podrá aplicarse el consentimiento tácito en los supuestos permitidos por la legislación.
+
+Cuando se soliciten datos personales de carácter financiero o patrimonial que requieran consentimiento expreso, Emporio habilitará un mecanismo electrónico que permita manifestar inequívocamente la voluntad de la persona titular, salvo las excepciones legales aplicables.
+
+Los datos personales sensibles, cuando excepcionalmente resulte indispensable recabarlos, se sujetarán a los requisitos específicos de consentimiento y protección previstos por la legislación.
 
 ### 7. Encargados, servicios tecnológicos y transferencias
 
@@ -66,14 +68,27 @@ Las transferencias a notarios, instituciones financieras, asesores jurídicos, a
 
 ### 8. Conservación y eliminación
 
-- La atribución guardada en el navegador caduca en un máximo de 24 horas.
-- Los registros de solicitudes que no den lugar a una relación comercial se conservarán por **[PLAZO PROPUESTO: 24 meses desde la última interacción; pendiente de aprobación jurídica y operativa]**, después de lo cual deberán eliminarse o disociarse, salvo que exista una obligación legal o una solicitud vigente.
-- Los expedientes de clientes y operaciones se conservarán durante la relación contractual y por los plazos legales, fiscales, contractuales o de prescripción aplicables. **El inventario de sistemas y el plazo concreto por tipo de expediente deben anexarse a la política interna de retención.**
-- Cumplida la finalidad, los datos deberán bloquearse y posteriormente cancelarse conforme a las obligaciones aplicables.
+Los identificadores temporales de atribución almacenados en el navegador tendrán una vigencia máxima de 24 horas, sin perjuicio de que los registros de solicitudes recibidas puedan conservarse durante el plazo aplicable.
+
+Los datos de prospectos que no formalicen una relación contractual serán conservados durante un plazo máximo de 12 meses contado desde su última interacción comercial relevante, salvo que exista una obligación legal, una solicitud vigente u otra excepción legal aplicable que justifique un periodo distinto. Este plazo deberá aplicarse conforme a la política interna de conservación y eliminación de datos de Emporio.
+
+Los expedientes relacionados con contratos, operaciones inmobiliarias, administración, obligaciones fiscales, prevención de operaciones ilícitas, reclamaciones y procedimientos legales se conservarán conforme a los plazos específicos establecidos en las disposiciones aplicables.
+
+Una vez agotadas las finalidades y los periodos de conservación correspondientes, los datos serán sometidos a los procesos de bloqueo, cancelación o supresión que legalmente procedan.
 
 ### 9. Derechos ARCO, revocación y limitación
 
-La persona titular puede solicitar acceso, rectificación, cancelación u oposición, así como revocar su consentimiento o limitar el uso de sus datos, escribiendo a administracion@emporioinmobiliario.com.mx. La solicitud deberá incluir nombre, medio para comunicar la respuesta, descripción del derecho que desea ejercer y los elementos necesarios para localizar la información. Emporio podrá solicitar documentación para acreditar identidad o representación.
+La persona titular podrá ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO), así como solicitar la revocación de su consentimiento o la limitación del uso o divulgación de sus datos personales, mediante correo electrónico dirigido a:
+
+[**administracion@emporioinmobiliario.com.mx**](mailto:administracion@emporioinmobiliario.com.mx)
+
+La solicitud deberá identificar a la persona titular, señalar un medio para recibir notificaciones, acreditar su identidad o representación, describir el derecho que desea ejercer y proporcionar la información necesaria para localizar los datos correspondientes.
+
+Emporio comunicará su determinación dentro de un plazo máximo de 20 días hábiles contados desde la recepción de la solicitud. Cuando resulte procedente, hará efectivo el derecho dentro de los 15 días hábiles siguientes a la comunicación de la respuesta. Estos plazos podrán ampliarse una sola vez por un periodo igual cuando las circunstancias lo justifiquen.
+
+La revocación del consentimiento y la limitación del uso de datos se tramitarán a través del mismo canal, conforme a los requisitos legales aplicables y sin efectos retroactivos.
+
+El ejercicio de derechos ARCO será gratuito, salvo los costos de reproducción o envío legalmente permitidos.
 
 ### 10. Seguridad
 
@@ -89,7 +104,7 @@ Para dudas sobre privacidad o tratamiento de datos: administracion@emporioinmobi
 
 ## Decisiones que requiere Jurídico/Dirección
 
-1. Aprobar o sustituir el plazo propuesto de 24 meses para prospectos sin relación comercial.
+1. Incorporar el plazo aprobado de 12 meses para prospectos sin relación contractual en la política interna de conservación y eliminación, incluyendo el criterio operativo de “última interacción comercial relevante”.
 2. Definir plazos por sistema para correos, formularios, Supabase, respaldos y expedientes contractuales.
 3. Confirmar la lista y carácter jurídico de los proveedores tecnológicos utilizados como encargados o terceros.
 4. Validar la modalidad de consentimiento de cada formulario y el texto para datos patrimoniales.
