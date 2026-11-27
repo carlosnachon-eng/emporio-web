@@ -7,6 +7,9 @@ async function cargarAnalytics() {
   const source = fs.readFileSync(
     path.join(__dirname, "../lib/siteAnalytics.js"),
     "utf8"
+  ).replace(
+    'import { hasAnalyticsConsent } from "./analyticsConsent";',
+    'const hasAnalyticsConsent = () => globalThis.window?.localStorage?.getItem("emporio_analytics_consent_v1") === "accepted";'
   );
   const moduleUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
   return import(moduleUrl);
@@ -24,6 +27,7 @@ function prepararVentana() {
     dataLayer: [],
     gtag: (...args) => eventos.push(args),
     dispatchEvent: () => {},
+    localStorage: { getItem: () => "accepted" },
   };
   return eventos;
 }
@@ -50,6 +54,17 @@ test("envía errores de formulario sin PII y limpia la ruta", async () => {
     ruta: "/contacto",
     estado: "respuesta_no_exitosa",
   });
+});
+
+test("no activa eventos antes del consentimiento o después de rechazar", async () => {
+  const { registrarEventoSitio } = await cargarAnalytics();
+  const eventos = prepararVentana();
+  window.localStorage.getItem = () => "rejected";
+
+  registrarEventoSitio("site_form_submit", { contexto: "contacto", ruta: "/contacto" });
+
+  assert.equal(eventos.length, 0);
+  assert.equal(window.dataLayer.length, 0);
 });
 
 test("ignora eventos no autorizados", async () => {

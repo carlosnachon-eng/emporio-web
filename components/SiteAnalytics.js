@@ -1,25 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { registrarEventoSitio } from "../lib/siteAnalytics";
 import { createLeadId, readLeadAttribution } from "../lib/leadAttribution";
+import { ANALYTICS_CONSENT_EVENT, hasAnalyticsConsent } from "../lib/analyticsConsent";
+import { cleanPath, isCommercialAttributionPath } from "../lib/commercialPrivacy";
 
 const RUTAS_EXCLUIDAS = ["/verificar", "/verificar-carta"];
-const RUTAS_TRAZABILIDAD_COMERCIAL = new Set([
-  "/contacto",
-  "/propietarios",
-  "/administracion",
-  "/administracion-de-propiedades-veracruz",
-  "/inmobiliaria-veracruz",
-  "/vender-propiedad-puebla",
-  "/vender-propiedad-veracruz",
-  "/casas-en-venta-puebla",
-  "/departamentos-en-venta-puebla",
-]);
-
-function rutaLimpia(asPath) {
-  return String(asPath || "").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-}
-
 function contextoRuta(ruta) {
   if (/^\/propiedades\/[^/]+$/.test(ruta)) return "detalle_propiedad";
   if (ruta === "/propiedades") return "catalogo_propiedades";
@@ -37,10 +23,6 @@ function contextoRuta(ruta) {
   if (ruta.startsWith("/casas-nuevas")) return "casas_nuevas";
   if (["/torre-zaia","/equiah","/bau22","/rincon-de-los-suenos"].includes(ruta)) return "desarrollo";
   return "sitio_general";
-}
-
-function permiteTrazabilidadComercial(ruta) {
-  return RUTAS_TRAZABILIDAD_COMERCIAL.has(ruta) || /^\/propiedades\/[^/]+$/.test(ruta);
 }
 
 function tipoFormulario(ruta) {
@@ -73,16 +55,23 @@ function clasificarEnlace(anchor, rutaActual) {
 
 export default function SiteAnalytics() {
   const router = useRouter();
+  const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
   const formulariosIniciados = useRef(new Set());
   useEffect(() => {
+    setAnalyticsAllowed(hasAnalyticsConsent());
+    const updateConsent = () => setAnalyticsAllowed(hasAnalyticsConsent());
+    window.addEventListener(ANALYTICS_CONSENT_EVENT, updateConsent);
+    return () => window.removeEventListener(ANALYTICS_CONSENT_EVENT, updateConsent);
+  }, []);
+  useEffect(() => {
     if (!router.isReady) return undefined;
-    const ruta = rutaLimpia(router.asPath);
+    const ruta = cleanPath(router.asPath);
     if (ruta === "/administracion-de-condominios-puebla" || RUTAS_EXCLUIDAS.some((prefijo) => ruta.startsWith(prefijo))) return undefined;
     const contexto = contextoRuta(ruta);
     const formulario = tipoFormulario(ruta);
     const plaza = ruta === "/vender-propiedad-veracruz" ? "VERACRUZ" : ruta === "/vender-propiedad-puebla" ? "PUEBLA" : "";
     const campaign = new URLSearchParams(window.location.search).get("utm_campaign") || "";
-    const trazabilidadComercial = permiteTrazabilidadComercial(ruta);
+    const trazabilidadComercial = analyticsAllowed && isCommercialAttributionPath(ruta);
     const attribution = trazabilidadComercial ? readLeadAttribution() : null;
 
     if (plaza) registrarEventoSitio("site_page_view", { contexto, ruta, plaza, servicio:"SELL_PROPERTY", source:"website", campaign });
@@ -130,6 +119,6 @@ export default function SiteAnalytics() {
       document.removeEventListener("click", click, true);
       document.removeEventListener("focusin", focus, true);
     };
-  }, [router.asPath, router.isReady]);
+  }, [analyticsAllowed, router.asPath, router.isReady]);
   return null;
 }

@@ -16,7 +16,8 @@
 // real termina de cargar.
 
 import { Montserrat } from "next/font/google";
-import GoogleAnalytics from "../components/GoogleAnalytics";
+import AnalyticsConsentManager from "../components/AnalyticsConsentManager";
+import CommercialPrivacyNote from "../components/CommercialPrivacyNote";
 import ProyectosAnalytics from "../components/ProyectosAnalytics";
 import SiteAnalytics from "../components/SiteAnalytics";
 import StructuredData from "../components/StructuredData";
@@ -36,11 +37,12 @@ export default function App({ Component, pageProps }) {
   // display, etc. en su elemento raíz interno).
   return (
     <div className={montserrat.variable}>
-      <GoogleAnalytics />
+      <AnalyticsConsentManager />
       <ProyectosAnalytics />
       <SiteAnalytics />
       <StructuredData />
       <Component {...pageProps} />
+      <CommercialPrivacyNote />
     </div>
   );
 }

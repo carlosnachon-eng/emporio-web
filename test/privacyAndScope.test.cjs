@@ -9,10 +9,33 @@ function read(relative) {
 
 test("la trazabilidad nueva queda limitada a rutas comerciales", () => {
   const source = read("components/SiteAnalytics.js");
-  assert.match(source, /RUTAS_TRAZABILIDAD_COMERCIAL/);
-  assert.match(source, /permiteTrazabilidadComercial\(ruta\)/);
-  assert.doesNotMatch(source.match(/const RUTAS_TRAZABILIDAD_COMERCIAL[\s\S]*?\]\);/)?.[0] || "", /blindaje-legal|torre-zaia/);
+  const scope = read("lib/commercialPrivacy.js");
+  assert.match(source, /isCommercialAttributionPath\(ruta\)/);
+  assert.doesNotMatch(scope, /blindaje-legal|torre-zaia/);
   assert.match(source, /site_whatsapp_click" && trazabilidadComercial/);
+});
+
+test("GA4 y la atribución se activan sólo con consentimiento aceptado", () => {
+  assert.doesNotMatch(read("pages/_app.js"), /<GoogleAnalytics \/>/);
+  assert.match(read("components/AnalyticsConsentManager.js"), /preference === "accepted" \? <GoogleAnalytics \/>/);
+  assert.match(read("lib/siteAnalytics.js"), /!hasAnalyticsConsent\(\)/);
+  assert.match(read("lib/leadAttribution.js"), /hasAnalyticsConsent\(\)/);
+});
+
+test("la preferencia puede rechazarse y modificarse sin bloquear formularios", () => {
+  const source = read("components/AnalyticsConsentManager.js");
+  assert.match(source, />Rechazar</);
+  assert.match(source, />Aceptar analítica</);
+  assert.match(source, /Modificar preferencias de privacidad/);
+  assert.doesNotMatch(source, /required|preventDefault/);
+});
+
+test("el aviso integrado informa atribución, conservación y finalidades secundarias", () => {
+  const source = read("pages/aviso-privacidad.js");
+  assert.match(source, /attribution_id/);
+  assert.match(source, /12 meses/);
+  assert.match(source, /no utilizará los datos recabados mediante estos formularios para campañas promocionales/);
+  assert.match(source, /Respond\.io permanecerá desactivada/);
 });
 
 test("formularios de propietarios requieren consentimiento expreso", () => {

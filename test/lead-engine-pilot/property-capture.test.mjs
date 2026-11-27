@@ -1,9 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { capturePropertyLeadPilot } from "../../lib/lead-engine-pilot/property-capture.mjs";
 import { LEAD_ENGINE_RESULT } from "../../lib/lead-engine-pilot/contracts.mjs";
 
 const DEMO_REF = "kmxzvcngfrzcasedtexw";
+const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 function enabledEnv(overrides = {}) {
   return {
@@ -25,6 +29,9 @@ const input = {
   propertyPublicId: "LE-DEMO-001",
   propertySourceId: "demo-property-001",
   conversionPath: "/propiedades/lead-engine-demo",
+  attributionId: "20000000-0000-4000-8000-000000000002",
+  firstTouch: { source: "google", medium: "organic" },
+  lastTouch: { source: "direct", medium: "none" },
 };
 
 test("flag apagado no crea cliente ni llama a la red", async () => {
@@ -60,9 +67,19 @@ test("envío habilitado usa fingerprints y nunca PII directa en el RPC", async (
   assert.equal(rpcPayload.p_submission_id, input.submissionId);
   assert.match(rpcPayload.p_phone_fingerprint, /^v1:[0-9a-f]{64}$/);
   assert.match(rpcPayload.p_email_fingerprint, /^v1:[0-9a-f]{64}$/);
+  assert.equal(rpcPayload.p_attribution_id, null);
+  assert.equal(rpcPayload.p_first_touch, null);
+  assert.equal(rpcPayload.p_last_touch, null);
   const serialized = JSON.stringify(rpcPayload);
   assert.equal(serialized.includes(input.email), false);
   assert.equal(serialized.includes("2220000000"), false);
+});
+
+test("el formulario de propiedad no enriquece la llamada existente al piloto", () => {
+  const source = fs.readFileSync(path.join(TEST_DIR, "../../pages/api/contacto-propiedad.js"), "utf8");
+  const call = source.match(/capturePropertyLeadPilot\(\{[\s\S]*?\}\)\.catch/)?.[0] || "";
+  assert.ok(call);
+  assert.doesNotMatch(call, /submissionId|attributionId|firstTouch|lastTouch/);
 });
 
 test("un error RPC falla abierto y no registra PII", async () => {

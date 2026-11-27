@@ -53,6 +53,7 @@ test("renueva la atribución cuando el identificador ya caducó", () => {
 });
 
 test("genera un lead_id nuevo por envío", () => {
+  globalThis.window = { localStorage: { getItem: () => "accepted", removeItem: () => {} } };
   const options = {
     location: { pathname: "/administracion", search: "" },
     documentRef: { referrer: "" },
@@ -61,4 +62,16 @@ test("genera un lead_id nuevo por envío", () => {
   const context = createLeadSubmissionContext(options);
   assert.match(context.lead_id, UUID_PATTERN);
   assert.match(context.attribution_id, UUID_PATTERN);
+});
+
+test("sin consentimiento conserva el identificador operativo pero omite atribución", () => {
+  globalThis.window = { localStorage: { getItem: () => "rejected", removeItem: () => {} } };
+  const context = createLeadSubmissionContext({
+    location: { pathname: "/administracion", search: "?utm_source=google" },
+    documentRef: { referrer: "" },
+    storage: memoryStorage(),
+  });
+  assert.match(context.lead_id, UUID_PATTERN);
+  assert.equal(context.attribution_id, undefined);
+  assert.equal(context.first_touch, undefined);
 });

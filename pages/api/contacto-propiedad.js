@@ -58,10 +58,6 @@ export default async function handler(req, res) {
     ? capturePropertyLeadPilot({
         env: process.env,
         input: {
-          submissionId: lead.leadId,
-          attributionId: lead.attributionId,
-          firstTouch: lead.firstTouch,
-          lastTouch: lead.lastTouch,
           email,
           phone: telefono,
           propertyPublicId: propiedad_id,
