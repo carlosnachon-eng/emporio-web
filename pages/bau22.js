@@ -2,6 +2,7 @@ import { useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 import LeyendaProfeco from "../components/LeyendaProfeco";
 
 const CDN = "https://res.cloudinary.com/djq3wl79q/image/upload";
@@ -191,7 +192,7 @@ export default function Bau22() {
   return (
     <>
       <Head>
-        <title>Bau22 — Departamentos de Entrega Inmediata en Lomas de Angelópolis, Puebla</title>
+        <title>Departamentos de entrega inmediata en Lomas de Angelópolis | Bau22</title>
         <meta name="description" content="Bau22, un proyecto de Valor City: departamentos de entrega inmediata en Lomas de Angelópolis, Puebla. 4 prototipos desde $2,595,120 MXN. Roof garden con Salón del Chef, Cava y Coffee room. Comercializado por Emporio Inmobiliario." />
         <meta name="keywords" content="bau22 puebla, departamentos entrega inmediata lomas angelópolis, valor city puebla, departamentos lomas de angelópolis, depas nuevos puebla, bau22 valor city" />
         <meta property="og:title" content="Bau22 — Entrega Inmediata en Lomas de Angelópolis | Emporio Inmobiliario" />
@@ -234,7 +235,7 @@ export default function Bau22() {
               <span style={{ fontSize:11, color:"#fca5a5", fontWeight:700, letterSpacing:".1em", textTransform:"uppercase" }}>Entrega inmediata · Lomas de Angelópolis</span>
             </div>
 
-            <h1 style={{ fontSize:60, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 8px", letterSpacing:"-.02em" }}>Bau<span style={{ color:"#C8102E" }}>22</span></h1>
+            <h1 style={{ fontSize:60, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 8px", letterSpacing:"-.02em" }}>Bau<span style={{ color:"#C8102E" }}>22</span><span style={{ display:"block", fontSize:"clamp(19px, 3vw, 26px)", fontWeight:700, marginTop:10, lineHeight:1.25 }}>Departamentos de entrega inmediata en Lomas de Angelópolis</span></h1>
             <p style={{ fontSize:14, color:"rgba(255,255,255,.5)", margin:"0 0 20px", letterSpacing:".15em", textTransform:"uppercase", fontWeight:600 }}>Un proyecto de Valor City · Puebla</p>
             <p style={{ fontSize:17, color:"rgba(255,255,255,.75)", lineHeight:1.8, margin:"0 0 16px", maxWidth:560 }}>
               Múdate ya. Departamentos de entrega inmediata en Lomas de Angelópolis, con roof garden, Salón del Chef, Cava y más de 18 amenidades.
@@ -489,6 +490,7 @@ export default function Bau22() {
         </div>
 
         <LeyendaProfeco />
+        <DevelopmentLinks />
         <Footer />
         <a href={WA} target="_blank" rel="noreferrer" data-proyecto-cta="flotante-whatsapp"
           style={{ position:"fixed", bottom:24, right:24, background:"#25d366", color:"#fff", width:56, height:56, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, boxShadow:"0 4px 16px rgba(0,0,0,.2)", textDecoration:"none", zIndex:100 }}>

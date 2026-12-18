@@ -3,6 +3,7 @@ import { useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 import { generarSlugPropiedad } from "../lib/propertySeo";
 
 const fmt = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0 }).format(n || 0);
@@ -221,10 +222,11 @@ export default function Home({ propiedadesDestacadas = [] }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 36, flexWrap: "wrap", gap: 12 }}>
               <div>
                 <p style={{ fontSize: 11, color: "#C8102E", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", margin: "0 0 8px" }}>Proyectos nuevos</p>
-                <h2 className="sec-title" style={{ fontSize: 36, fontWeight: 900, color: "#1a1a2e", margin: 0 }}>Desarrollos en exclusiva</h2>
+                <h2 className="sec-title" style={{ fontSize: 36, fontWeight: 900, color: "#1a1a2e", margin: 0 }}>Desarrollos inmobiliarios en Puebla y alrededores</h2>
               </div>
               <a href="/desarrollos" style={{ color: "#C8102E", fontWeight: 800, fontSize: 14, textDecoration: "none" }}>Ver todos los desarrollos →</a>
             </div>
+            <DevelopmentLinks compact exclude="/desarrollos" />
             <div className="desarrollos-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
 
               {/* Casas Nuevas */}
