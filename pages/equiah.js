@@ -2,6 +2,7 @@ import { useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 import LeyendaProfeco from "../components/LeyendaProfeco";
 import EquiahAvailability from "../components/EquiahAvailability";
 import inventory from "../lib/equiahInventory.cjs";
@@ -33,7 +34,7 @@ const { ENCINO, SAUCE, DEPARTAMENTOS, LOTES, fmt, minPrecio } = inventory;
 const ENCINO_DESDE = fmt(minPrecio(ENCINO));
 const SAUCE_DESDE = fmt(minPrecio(SAUCE));
 const LOTES_DESDE = fmt(minPrecio(LOTES), 2);
-const TITLE = "Equiah | Departamentos y terrenos junto a Val'Quirico · Emporio Inmobiliario";
+const TITLE = "Departamentos y terrenos junto a Val'Quirico | Equiah";
 const DESCRIPTION = `Equiah Villa Sustentable: ${DEPARTAMENTOS.length} departamentos disponibles y ${LOTES.length} lotes listados (uno condicionado). Encino desde ${ENCINO_DESDE}, Sauce desde ${SAUCE_DESDE}. Naturaleza, amenidades y opciones con fecha inmediata, junto a Val'Quirico, Tlaxcala.`;
 
 const GALERIA_CONOCE = [
@@ -201,8 +202,7 @@ export default function Equiah() {
                 <span style={{ width:6, height:6, borderRadius:"50%", background:"#7cb87a", display:"inline-block" }} />
                 <span style={{ fontSize:11, color:"#a8d4a6", fontWeight:700, letterSpacing:".1em", textTransform:"uppercase" }}>Preventa y disponibilidad · Hacienda Santa Águeda</span>
               </div>
-              <h1 style={{ fontSize:64, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 4px", letterSpacing:"-.02em", fontStyle:"italic" }}>EQUIAH</h1>
-              <p style={{ fontSize:13, color:"rgba(255,255,255,.5)", margin:"0 0 16px", letterSpacing:".3em", textTransform:"uppercase", fontWeight:600 }}>DEPARTAMENTOS Y TERRENOS</p>
+              <h1 style={{ fontSize:64, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 4px", letterSpacing:"-.02em", fontStyle:"italic" }}>EQUIAH<span style={{ display:"block", fontSize:"clamp(19px, 3vw, 26px)", fontWeight:700, fontStyle:"normal", margin:"10px 0 16px", lineHeight:1.25 }}>Departamentos y terrenos junto a Val'Quirico</span></h1>
               <p style={{ fontSize:20, color:"#a8d4a6", margin:"0 0 20px", fontStyle:"italic", fontWeight:300 }}>Respira calidad de vida.</p>
               <p style={{ fontSize:17, color:"rgba(255,255,255,.75)", lineHeight:1.8, margin:"0 0 16px" }}>
                 35,000 m² de naturaleza y comunidad. Casi 4,000 árboles, tecnología sustentable y espacios diseñados para vivir diferente. Junto a Val'Quirico, a 18 km de Cholula.
@@ -413,6 +413,7 @@ export default function Equiah() {
         </div>
 
         <LeyendaProfeco />
+        <DevelopmentLinks />
         <Footer />
         <a href="https://wa.me/522222573237" target="_blank" rel="noreferrer" data-proyecto-cta="flotante-whatsapp"
           style={{ position:"fixed", bottom:24, right:24, background:"#25d366", color:"#fff", width:56, height:56, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, boxShadow:"0 4px 16px rgba(0,0,0,.2)", textDecoration:"none", zIndex:100 }}>

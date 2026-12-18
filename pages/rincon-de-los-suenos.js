@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 import LeyendaProfeco from "../components/LeyendaProfeco";
 
 const WA = "https://wa.me/522222573237?text=Hola,%20me%20interesa%20información%20sobre%20Rincón%20de%20los%20Sueños";
@@ -35,7 +36,7 @@ export default function RinconDeLosSupenios() {
   return (
     <>
       <Head>
-        <title>Rincón de los Sueños — Casas nuevas en Ex Hacienda Chapulco, Puebla</title>
+        <title>Casas nuevas de entrega inmediata en Puebla | Rincón de los Sueños</title>
         <meta name="description" content="Privada de 7 casas nuevas en Ex Hacienda Chapulco, Puebla. 2 recámaras, alcoba, 3 baños, estacionamiento doble y cisterna. Desde $2,089,000 MXN. Entrega inmediata. Comercializado por Emporio Inmobiliario." />
         <meta name="keywords" content="casas nuevas puebla, rincon de los sueños, ex hacienda chapulco, casas chapulco puebla, sirius abr constructora, casas heroes de puebla" />
         <meta property="og:title" content="Rincón de los Sueños — Casas nuevas en Ex Hacienda Chapulco" />
@@ -79,7 +80,7 @@ export default function RinconDeLosSupenios() {
             </div>
 
             <h1 className="hero-title" style={{ fontSize: 64, fontWeight: 900, color: "#fff", lineHeight: 1.0, margin: "0 0 8px", letterSpacing: "-.02em" }}>
-              Rincón de<br />los Sueños
+              Rincón de<br />los Sueños<span style={{ display:"block", fontSize:"clamp(19px, 3vw, 26px)", fontWeight:700, marginTop:10, lineHeight:1.25 }}>Casas nuevas de entrega inmediata en Puebla</span>
             </h1>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,.4)", margin: "0 0 20px", letterSpacing: ".3em", textTransform: "uppercase", fontWeight: 600 }}>
               EX HACIENDA CHAPULCO · PUEBLA
@@ -403,6 +404,7 @@ export default function RinconDeLosSupenios() {
         </div>
 
         <LeyendaProfeco />
+        <DevelopmentLinks />
         <Footer />
       </div>
     </>

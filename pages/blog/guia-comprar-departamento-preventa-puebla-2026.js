@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import DevelopmentLinks from "../../components/DevelopmentLinks";
 
 const ARTICULOS_RELACIONADOS = [
   { slug: "por-que-invertir-lomas-angelopolis-2026", titulo: "¿Por qué invertir en Lomas de Angelópolis III en 2026?", emoji: "📈" },
@@ -215,6 +216,7 @@ export default function ArticuloGuiaPreventa() {
           </div>
         </div>
 
+        <DevelopmentLinks />
         <Footer />
         <a href="https://wa.me/522222573237" target="_blank" rel="noreferrer"
           style={{ position: "fixed", bottom: 24, right: 24, background: "#25d366", color: "#fff", width: 56, height: 56, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, boxShadow: "0 4px 16px rgba(0,0,0,0.2)", textDecoration: "none", zIndex: 100 }}>

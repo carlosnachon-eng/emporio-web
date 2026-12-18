@@ -19,6 +19,7 @@ import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 import { generarSlugPropiedad } from "../lib/propertySeo";
 
 const supabasePublic = createClient(
@@ -270,6 +271,8 @@ export default function ZonaTipo({ propiedades, tipo, operacionTexto, zonaTexto,
               </Link>
             </section>
           )}
+
+          {slugActual === "departamentos-en-venta-puebla" && <DevelopmentLinks compact />}
 
           {landingComercial?.related?.length > 0 && (
             <nav aria-label="Opciones de compra relacionadas" style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 24 }}>

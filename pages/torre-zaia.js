@@ -2,6 +2,7 @@ import { useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 import LeyendaProfeco from "../components/LeyendaProfeco";
 
 const CDN = "https://res.cloudinary.com/djq3wl79q/image/upload";
@@ -196,7 +197,7 @@ export default function TorreZaia() {
   return (
     <>
       <Head>
-        <title>Torre Zaia — Departamentos en Preventa en Lomas de Angelópolis III, Puebla</title>
+        <title>Departamentos en preventa en Lomas de Angelópolis III | Torre Zaia</title>
         <meta name="description" content="Torre Zaia: departamentos en preventa en Lomas de Angelópolis III, Puebla. 40 unidades, 6 tipologías desde $2,056,025. Enganche desde 10%. Entrega diciembre 2027. Parque Alcumbre con alberca, spa, cine y más." />
         <meta name="keywords" content="torre zaia puebla, departamentos preventa lomas angelópolis III, preventa puebla 2027, departamentos nuevos angelópolis, parque alcumbre departamentos, torre zaia lomas angelópolis" />
         <meta property="og:title" content="Torre Zaia — Departamentos en Preventa Lomas de Angelópolis III | Emporio Inmobiliario" />
@@ -226,7 +227,7 @@ export default function TorreZaia() {
                 <span style={{ width:6, height:6, borderRadius:"50%", background:"#C8102E", display:"inline-block" }} />
                 <span style={{ fontSize:11, color:"#fca5a5", fontWeight:700, letterSpacing:".1em", textTransform:"uppercase" }}>Preventa activa · Lomas de Angelópolis III</span>
               </div>
-              <h1 style={{ fontSize:60, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 8px", letterSpacing:"-.02em" }}>Torre <span style={{ color:"#C8102E" }}>Zaia</span></h1>
+              <h1 style={{ fontSize:60, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 8px", letterSpacing:"-.02em" }}>Torre <span style={{ color:"#C8102E" }}>Zaia</span><span style={{ display:"block", fontSize:"clamp(19px, 3vw, 26px)", fontWeight:700, marginTop:10, lineHeight:1.25 }}>Departamentos en preventa en Lomas de Angelópolis III</span></h1>
               <p style={{ fontSize:15, color:"rgba(255,255,255,.5)", margin:"0 0 20px", letterSpacing:".15em", textTransform:"uppercase", fontWeight:600 }}>Emporio Inmobiliario · Puebla</p>
               <p style={{ fontSize:17, color:"rgba(255,255,255,.75)", lineHeight:1.8, margin:"0 0 16px" }}>
                 40 departamentos en la zona de mayor plusvalía de Lomas de Angelópolis. A 2 minutos del nuevo Barrio Cascatta en Parque Alcumbre. 6 tipologías, terrazas privadas y acceso a amenidades premium del cluster.
@@ -382,6 +383,7 @@ export default function TorreZaia() {
         </div>
 
         <LeyendaProfeco />
+        <DevelopmentLinks />
         <Footer />
         <a href="https://wa.me/522222573237" target="_blank" rel="noreferrer" data-proyecto-cta="flotante-whatsapp"
           style={{ position:"fixed", bottom:24, right:24, background:"#25d366", color:"#fff", width:56, height:56, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, boxShadow:"0 4px 16px rgba(0,0,0,.2)", textDecoration:"none", zIndex:100 }}>

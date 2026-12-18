@@ -2,6 +2,7 @@ import equiahInventory from "../lib/equiahInventory.cjs";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DevelopmentLinks from "../components/DevelopmentLinks";
 
 const DESARROLLOS = [
   {
@@ -57,7 +58,7 @@ export default function Desarrollos() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Desarrollos inmobiliarios en Puebla y zona metropolitana",
+    name: "Desarrollos inmobiliarios en Puebla, Cholula y alrededores",
     url: canonical,
     mainEntity: {
       "@type": "ItemList",
@@ -91,11 +92,12 @@ export default function Desarrollos() {
           <section style={{ background: "linear-gradient(120deg,#fff 0%,#fff5f5 100%)", padding: "72px 24px" }}>
             <div style={{ maxWidth: 1100, margin: "0 auto" }}>
               <p style={{ color: "#C8102E", fontSize: 12, fontWeight: 800, letterSpacing: ".14em", textTransform: "uppercase", margin: "0 0 12px" }}>Proyectos seleccionados</p>
-              <h1 style={{ color: "#1a1a2e", fontSize: 44, lineHeight: 1.1, margin: "0 0 18px", maxWidth: 800 }}>Desarrollos inmobiliarios en Puebla y zona metropolitana</h1>
-              <p style={{ color: "#6b7280", fontSize: 17, lineHeight: 1.7, maxWidth: 800, margin: 0 }}>Explora proyectos en preventa y entrega inmediata, además de casas nuevas, con información clara de ubicación, disponibilidad y precios de referencia.</p>
+              <h1 style={{ color: "#1a1a2e", fontSize: 44, lineHeight: 1.1, margin: "0 0 18px", maxWidth: 800 }}>Desarrollos inmobiliarios en Puebla, Cholula y alrededores</h1>
+              <p style={{ color: "#6b7280", fontSize: 17, lineHeight: 1.7, maxWidth: 800, margin: 0 }}>Compara departamentos en preventa, departamentos de entrega inmediata, casas nuevas y terrenos en Puebla, Cholula y el corredor Puebla–Tlaxcala. Conoce precios de referencia y consulta disponibilidad antes de decidir.</p>
             </div>
           </section>
 
+          <DevelopmentLinks exclude="/desarrollos" />
           <section style={{ padding: "64px 24px", background: "#fafafa" }}>
             <div style={{ maxWidth: 1100, margin: "0 auto" }}>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 22 }}>
@@ -128,7 +130,7 @@ export default function Desarrollos() {
           <section style={{ padding: "56px 24px", background: "#fff" }}>
             <div style={{ maxWidth: 920, margin: "0 auto" }}>
               <h2 style={{ color: "#1a1a2e", fontSize: 28, margin: "0 0 14px" }}>Comprar en preventa o entrega inmediata</h2>
-              <p style={{ color: "#4b5563", fontSize: 15, lineHeight: 1.8, margin: "0 0 16px" }}>Cada desarrollo tiene condiciones, inventario y calendarios distintos. Emporio te ayuda a comparar ubicación, precio, formas de pago y disponibilidad antes de tomar una decisión.</p>
+              <p style={{ color: "#4b5563", fontSize: 15, lineHeight: 1.8, margin: "0 0 16px" }}>Si puedes esperar, Torre Zaia y Equiah cuentan con opciones anunciadas con fechas futuras. Si necesitas recibir pronto, compara Bau22 y las unidades de entrega inmediata de Equiah; Rincón de los Sueños es una alternativa de casas en Ex Hacienda Chapulco. Confirma precio total, condiciones y disponibilidad de cada unidad con un asesor.</p>
               <p style={{ color: "#4b5563", fontSize: 15, lineHeight: 1.8, margin: 0 }}>También puedes consultar nuestro catálogo de <a href="/departamentos-en-venta-puebla">departamentos en venta en Puebla</a>, <a href="/casas-en-venta-puebla">casas en venta en Puebla</a> y <a href="/propiedades">propiedades disponibles</a>.</p>
             </div>
           </section>
