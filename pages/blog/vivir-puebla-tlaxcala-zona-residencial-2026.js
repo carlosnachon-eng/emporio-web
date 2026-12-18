@@ -128,7 +128,7 @@ export default function ArticuloVivirPueblaTlaxcala() {
 
           <h2 style={{ fontSize: 26, fontWeight: 900, color: "#1a1a2e", margin: "0 0 18px" }}>Qué hay disponible hoy en la zona</h2>
           <p style={{ fontSize: 16, color: "#374151", lineHeight: 1.9, margin: "0 0 48px" }}>
-            Equiah Villa Sustentable tiene 7 departamentos disponibles sobre un total de 21. Modelo Encino de 2 recámaras desde $5,350,000 y modelo Sauce de 3 recámaras desde $8,800,000. Las entregas van desde junio de 2026 hasta mediados de 2027 — algunas unidades están disponibles para habitarse en semanas.
+            Equiah Villa Sustentable tiene 12 departamentos disponibles sobre un total de 21 según la lista de diciembre de 2026. Modelo Encino de 2 recámaras desde $5,400,000 y modelo Sauce de 3 recámaras desde $8,890,000. Según la lista de diciembre de 2026, hay fechas inmediatas y programadas hasta diciembre de 2027. Las fechas de Encino corresponden a entrega para avalúo.
           </p>
 
           {/* CTA */}
@@ -136,7 +136,7 @@ export default function ArticuloVivirPueblaTlaxcala() {
             <div style={{ position: "absolute", top: -40, right: -40, width: 200, height: 200, borderRadius: "50%", background: "rgba(100,160,80,0.2)" }} />
             <div style={{ position: "relative", zIndex: 1 }}>
               <p style={{ fontSize: 11, color: "#a8d4a6", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 10px" }}>Equiah · Nativitas, Tlaxcala</p>
-              <h3 style={{ fontSize: 24, fontWeight: 900, color: "#fff", margin: "0 0 12px", lineHeight: 1.2 }}>7 unidades. Algunas listas en semanas.</h3>
+              <h3 style={{ fontSize: 24, fontWeight: 900, color: "#fff", margin: "0 0 12px", lineHeight: 1.2 }}>Conoce las opciones disponibles.</h3>
               <p style={{ fontSize: 15, color: "rgba(255,255,255,0.6)", margin: "0 0 24px", lineHeight: 1.7 }}>
                 Si quieres conocer qué unidades están disponibles y cuál encaja mejor con tu situación, el equipo de Emporio Inmobiliario puede orientarte.
               </p>

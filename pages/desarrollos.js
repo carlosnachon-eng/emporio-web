@@ -1,3 +1,4 @@
+import equiahInventory from "../lib/equiahInventory.cjs";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -25,10 +26,10 @@ const DESARROLLOS = [
     nombre: "Equiah Villa Sustentable",
     href: "/equiah",
     zona: "Nativitas, Tlaxcala · junto a Val'Quirico",
-    detalle: "Proyecto residencial sustentable rodeado de naturaleza y con inventario limitado.",
-    precio: "Desde $5,350,000",
+    detalle: `${equiahInventory.DEPARTAMENTOS.length} departamentos disponibles y ${equiahInventory.LOTES.length} lotes listados (uno condicionado).`,
+    precio: `Desde ${equiahInventory.fmt(equiahInventory.minPrecio(equiahInventory.DEPARTAMENTOS))}`,
     imagen: "https://equiah.com/app-assets/images/banner-vive-01.jpg",
-    etiqueta: "PREVENTA",
+    etiqueta: "DEPTOS. Y TERRENOS",
   },
   {
     nombre: "Bau22",
