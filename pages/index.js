@@ -1,3 +1,4 @@
+import equiahInventory from "../lib/equiahInventory.cjs";
 import { useState } from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
@@ -293,7 +294,7 @@ export default function Home({ propiedadesDestacadas = [] }) {
                       style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.7 }} />
                     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,26,46,.8), transparent)" }} />
                     <div style={{ position: "absolute", top: 10, left: 10 }}>
-                      <span style={{ background: "#2d3a2e", color: "#a8d4a6", border: "1px solid #a8d4a6", padding: "3px 10px", borderRadius: 99, fontSize: 10, fontWeight: 800 }}>PREVENTA</span>
+                      <span style={{ background: "#2d3a2e", color: "#a8d4a6", border: "1px solid #a8d4a6", padding: "3px 10px", borderRadius: 99, fontSize: 10, fontWeight: 800 }}>DEPTOS. Y TERRENOS</span>
                     </div>
                     <div style={{ position: "absolute", bottom: 14, left: 16 }}>
                       <p style={{ margin: 0, fontSize: 18, fontWeight: 900, color: "#fff" }}>Equiah</p>
@@ -302,9 +303,9 @@ export default function Home({ propiedadesDestacadas = [] }) {
                   </div>
                   <div style={{ padding: "16px 16px 20px" }}>
                     <p style={{ margin: "0 0 6px", fontSize: 12, color: "#6b7280" }}>📍 Junto a Val'Quirico, 18 km de Cholula</p>
-                    <p style={{ margin: "0 0 10px", fontSize: 12, color: "#6b7280", lineHeight: 1.5 }}>Solo 7 unidades disponibles. 35,000 m² de naturaleza.</p>
+                    <p style={{ margin: "0 0 10px", fontSize: 12, color: "#6b7280", lineHeight: 1.5 }}>{equiahInventory.DEPARTAMENTOS.length} departamentos y {equiahInventory.LOTES.length} lotes listados (uno condicionado).</p>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: 17, fontWeight: 900, color: "#C8102E" }}>Desde $5,350,000</span>
+                      <span style={{ fontSize: 17, fontWeight: 900, color: "#C8102E" }}>Desde {equiahInventory.fmt(equiahInventory.minPrecio(equiahInventory.DEPARTAMENTOS))}</span>
                       <span style={{ fontSize: 12, color: "#C8102E", fontWeight: 700 }}>Ver más →</span>
                     </div>
                   </div>

@@ -136,11 +136,11 @@ export default function ArticuloVillaSustentableEquiah() {
           <h2 style={{ fontSize: 26, fontWeight: 900, color: "#1a1a2e", margin: "8px 0 18px" }}>Equiah en números</h2>
           <div style={{ border: "1px solid #f3f4f6", borderRadius: 16, overflow: "hidden", marginBottom: 48, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
             {[
-              { label: "Modelo Encino", valor: "2 rec · 2.5 baños · 1 estudio · 161–169 m² · Desde $5,350,000" },
-              { label: "Modelo Sauce", valor: "3 rec · 3.5 baños · family room · 243–253 m² · Desde $8,800,000" },
-              { label: "Disponibles", valor: "7 unidades de 21 totales" },
+              { label: "Modelo Encino", valor: "2 rec · 2.5 baños · 1 estudio · 161–169 m² · Desde $5,400,000" },
+              { label: "Modelo Sauce", valor: "3 rec · 3.5 baños · family room · 243–253 m² · Desde $8,890,000" },
+              { label: "Disponibles", valor: "12 unidades de 21 totales (dic. 2026)" },
               { label: "Ubicación", valor: "Junto a Val'Quirico · Nativitas, Tlaxcala" },
-              { label: "Entregas", valor: "Desde junio 2026 hasta mayo 2027" },
+              { label: "Entregas", valor: "Fechas inmediatas y hasta diciembre 2027, según modelo" },
             ].map((row, i) => (
               <div key={i} style={{ display: "grid", gridTemplateColumns: "130px 1fr", background: i % 2 === 0 ? "#fff" : "#fafafa", borderTop: i > 0 ? "1px solid #f3f4f6" : "none" }}>
                 <div style={{ padding: "13px 18px", fontSize: 13, fontWeight: 700, color: "#1a1a2e" }}>{row.label}</div>
@@ -153,10 +153,10 @@ export default function ArticuloVillaSustentableEquiah() {
           <div style={{ background: "#2d3a2e", borderRadius: 20, padding: "40px 36px", marginBottom: 56, position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", top: -40, right: -40, width: 200, height: 200, borderRadius: "50%", background: "rgba(100,160,80,0.2)" }} />
             <div style={{ position: "relative", zIndex: 1 }}>
-              <p style={{ fontSize: 11, color: "#a8d4a6", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 10px" }}>Equiah · 7 unidades disponibles</p>
+              <p style={{ fontSize: 11, color: "#a8d4a6", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 10px" }}>Equiah · Consulta disponibilidad</p>
               <h3 style={{ fontSize: 24, fontWeight: 900, color: "#fff", margin: "0 0 12px", lineHeight: 1.2 }}>Conoce los departamentos disponibles</h3>
               <p style={{ fontSize: 15, color: "rgba(255,255,255,0.6)", margin: "0 0 24px", lineHeight: 1.7 }}>
-                Encino desde $5,350,000 · Sauce desde $8,800,000. Tours virtuales disponibles.
+                Encino desde $5,400,000 · Sauce desde $8,890,000. Tours virtuales disponibles.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <a href="/equiah" style={{ background: "#C8102E", color: "#fff", padding: "13px 24px", borderRadius: 10, fontWeight: 800, fontSize: 14, textDecoration: "none" }}>

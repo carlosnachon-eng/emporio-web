@@ -92,7 +92,7 @@ export default function ArticuloValQuiricoInversion() {
           <div style={{ background: "#2d3a2e", borderRadius: 18, padding: "32px 30px", marginBottom: 48, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
             {[
               { val: "+1,150,000", label: "visitantes anuales en Val'Quirico" },
-              { val: "7", label: "departamentos disponibles en Equiah" },
+              { val: "12", label: "departamentos disponibles en Equiah (dic. 2026)" },
               { val: "18 km", label: "de Cholula" },
               { val: "15 km", label: "del aeropuerto de Puebla" },
             ].map((stat, i) => (
@@ -108,7 +108,7 @@ export default function ArticuloValQuiricoInversion() {
             El inventario de propiedades disponibles cerca de Val'Quirico es limitado por diseño. No es una zona de desarrollo masivo — es un ecosistema acotado donde la oferta nueva es escasa y la demanda sigue creciendo.
           </p>
           <p style={{ fontSize: 16, color: "#374151", lineHeight: 1.9, margin: "0 0 48px" }}>
-            Equiah Villa Sustentable tiene solo 21 departamentos en total, con 7 unidades disponibles actualmente. Es uno de los pocos proyectos nuevos en la zona que todavía puede adquirirse en preventa. Cuando se agote, no hay más.
+            Equiah Villa Sustentable tiene solo 21 departamentos en total, con 12 unidades disponibles según la lista de diciembre de 2026. Es uno de los pocos proyectos nuevos en la zona que todavía puede adquirirse en preventa. Cuando se agote, no hay más.
           </p>
 
           <h2 style={{ fontSize: 26, fontWeight: 900, color: "#1a1a2e", margin: "0 0 24px" }}>¿Para qué perfil tiene sentido?</h2>
@@ -127,9 +127,9 @@ export default function ArticuloValQuiricoInversion() {
           <h2 style={{ fontSize: 26, fontWeight: 900, color: "#1a1a2e", margin: "0 0 18px" }}>Equiah en números</h2>
           <div style={{ border: "1px solid #f3f4f6", borderRadius: 16, overflow: "hidden", marginBottom: 48, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
             {[
-              { label: "Modelo Encino", valor: "2 recámaras · 161–169 m² · Desde $5,350,000" },
-              { label: "Modelo Sauce", valor: "3 recámaras · 243–253 m² · Desde $8,800,000 · Solo 2 disponibles" },
-              { label: "Unidades disponibles", valor: "7 de 21 totales" },
+              { label: "Modelo Encino", valor: "2 recámaras · 161–169 m² · Desde $5,400,000" },
+              { label: "Modelo Sauce", valor: "3 recámaras · 243–253 m² · Desde $8,890,000 · 3 disponibles" },
+              { label: "Unidades disponibles", valor: "12 de 21 totales (dic. 2026)" },
               { label: "Áreas verdes", valor: "35,000 m² con ~4,000 árboles" },
               { label: "Tecnología", valor: "4 paneles solares + cerraduras inteligentes por depto" },
               { label: "Ubicación", valor: "Junto a Val'Quirico · Nativitas, Tlaxcala" },
@@ -146,9 +146,9 @@ export default function ArticuloValQuiricoInversion() {
             <div style={{ position: "absolute", top: -40, right: -40, width: 200, height: 200, borderRadius: "50%", background: "rgba(100,160,80,0.2)" }} />
             <div style={{ position: "relative", zIndex: 1 }}>
               <p style={{ fontSize: 11, color: "#a8d4a6", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 10px" }}>Equiah · junto a Val'Quirico</p>
-              <h3 style={{ fontSize: 24, fontWeight: 900, color: "#fff", margin: "0 0 12px", lineHeight: 1.2 }}>7 unidades. Sin segunda oportunidad.</h3>
+              <h3 style={{ fontSize: 24, fontWeight: 900, color: "#fff", margin: "0 0 12px", lineHeight: 1.2 }}>Conoce las opciones disponibles.</h3>
               <p style={{ fontSize: 15, color: "rgba(255,255,255,0.6)", margin: "0 0 24px", lineHeight: 1.7 }}>
-                Encino desde $5,350,000 · Sauce desde $8,800,000. Entregas desde junio 2026.
+                Encino desde $5,400,000 · Sauce desde $8,890,000. Consulta fechas de avalúo y entrega vigentes.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <a href="/equiah" style={{ background: "#C8102E", color: "#fff", padding: "13px 24px", borderRadius: 10, fontWeight: 800, fontSize: 14, textDecoration: "none" }}>

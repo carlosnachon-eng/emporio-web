@@ -3,6 +3,8 @@ import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import LeyendaProfeco from "../components/LeyendaProfeco";
+import EquiahAvailability from "../components/EquiahAvailability";
+import inventory from "../lib/equiahInventory.cjs";
 
 const BASE = "https://equiah.com/app-assets/images";
 
@@ -27,20 +29,12 @@ const IMGS = {
   encino5: `${BASE}/encino-05.jpg`,
 };
 
-const fmt = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0 }).format(n);
-
-const ENCINO = [
-  { id:"D2", nivel:"2", m2:161.64, extra:"—", total:195.14, precio:5640000, entrega:"Jun 2026", nota:"Incluye muebles estudio y mueble negro sala-comedor" },
-  { id:"D3", nivel:"3 y 4", m2:169.06, extra:"77.89 m² Roof G", total:280.36, precio:5950000, entrega:"Jul 2026", nota:"" },
-  { id:"C1", nivel:"1 (PB)", m2:161.64, extra:"42.34 m² jardín", total:238.4, precio:5800000, entrega:"Ene 2027", nota:"" },
-  { id:"C2", nivel:"2", m2:161.64, extra:"—", total:196.0, precio:5350000, entrega:"Mar 2027", nota:"" },
-  { id:"C3", nivel:"3 y 4", m2:162.21, extra:"109.52 m² Roof G", total:305.5, precio:5800000, entrega:"May 2027", nota:"" },
-];
-
-const SAUCE = [
-  { id:"E2", nivel:"2", m2:243.87, extra:"28.01 m² cajones", total:271.9, precio:8950000, entrega:"Sep 2026", nota:"Incluye muebles estudio y mueble negro pasillo" },
-  { id:"G2", nivel:"2", m2:244.6, extra:"28.01 m² cajones", total:272.6, precio:8800000, entrega:"May 2027", nota:"" },
-];
+const { ENCINO, SAUCE, DEPARTAMENTOS, LOTES, fmt, minPrecio } = inventory;
+const ENCINO_DESDE = fmt(minPrecio(ENCINO));
+const SAUCE_DESDE = fmt(minPrecio(SAUCE));
+const LOTES_DESDE = fmt(minPrecio(LOTES), 2);
+const TITLE = "Equiah | Departamentos y terrenos junto a Val'Quirico · Emporio Inmobiliario";
+const DESCRIPTION = `Equiah Villa Sustentable: ${DEPARTAMENTOS.length} departamentos disponibles y ${LOTES.length} lotes listados (uno condicionado). Encino desde ${ENCINO_DESDE}, Sauce desde ${SAUCE_DESDE}. Naturaleza, amenidades y opciones con fecha inmediata, junto a Val'Quirico, Tlaxcala.`;
 
 const GALERIA_CONOCE = [
   { src: IMGS.conoce1, label: "Áreas comunes" },
@@ -67,16 +61,15 @@ const GALERIA_ENCINO = [
 const SCHEMA = {
   "@context": "https://schema.org",
   "@type": "RealEstateListing",
-  "name": "Equiah Departamentos — Preventa junto a Val'Quirico, Tlaxcala",
-  "description": "Equiah Villa Sustentable: departamentos en preventa junto a Val'Quirico, Tlaxcala. Solo 7 unidades disponibles. Modelo Encino 2 recámaras desde $5,350,000 y Sauce 3 recámaras desde $8,800,000. 35,000 m² de áreas verdes, alberca techada, hípico, yoga, cancha de tenis y tecnología sustentable. A 18 km de Cholula y 15 km del aeropuerto de Puebla.",
+  "name": TITLE,
+  "description": DESCRIPTION,
   "url": "https://www.emporioinmobiliario.com.mx/equiah",
   "image": `${BASE}/banner-vive-01.jpg`,
   "datePosted": "2025-01-01",
   "offers": {
     "@type": "Offer",
     "priceCurrency": "MXN",
-    "price": "5350000",
-    "priceValidUntil": "2027-12-31",
+    "price": String(minPrecio(DEPARTAMENTOS)),
     "availability": "https://schema.org/LimitedAvailability"
   },
   "address": {
@@ -167,11 +160,11 @@ export default function Equiah() {
   return (
     <>
       <Head>
-        <title>Equiah Departamentos — Preventa junto a Val'Quirico | Emporio Inmobiliario</title>
-        <meta name="description" content="Equiah Villa Sustentable: 7 departamentos en preventa junto a Val'Quirico, Tlaxcala. Encino 2 rec desde $5,350,000 y Sauce 3 rec desde $8,800,000. Alberca techada, hípico, yoga, 35,000 m² verdes. A 18 km de Cholula." />
-        <meta name="keywords" content="equiah departamentos, equiah val quirico, departamentos preventa val quirico, equiah villa sustentable, departamentos tlaxcala puebla, hacienda santa agueda departamentos, departamentos sustentables puebla" />
-        <meta property="og:title" content="Equiah Departamentos — Preventa junto a Val'Quirico | Emporio Inmobiliario" />
-        <meta property="og:description" content="Solo 7 unidades disponibles. Encino desde $5,350,000 y Sauce desde $8,800,000. 35,000 m² de naturaleza junto a Val'Quirico, Tlaxcala." />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <meta name="keywords" content="equiah departamentos, equiah val quirico, departamentos preventa val quirico, equiah villa sustentable, departamentos tlaxcala puebla, hacienda santa agueda departamentos, departamentos sustentables puebla, terrenos equiah, lotes residenciales val quirico, terrenos nativitas tlaxcala" />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:image" content={IMGS.hero} />
         <meta property="og:url" content="https://www.emporioinmobiliario.com.mx/equiah" />
         <meta property="og:type" content="website" />
@@ -206,23 +199,25 @@ export default function Equiah() {
             <div style={{ maxWidth:580 }}>
               <div style={{ display:"inline-flex", alignItems:"center", gap:8, background:"rgba(100,140,80,.3)", border:"1px solid rgba(100,140,80,.5)", padding:"6px 16px", borderRadius:99, marginBottom:24 }}>
                 <span style={{ width:6, height:6, borderRadius:"50%", background:"#7cb87a", display:"inline-block" }} />
-                <span style={{ fontSize:11, color:"#a8d4a6", fontWeight:700, letterSpacing:".1em", textTransform:"uppercase" }}>Preventa activa · Hacienda Santa Águeda</span>
+                <span style={{ fontSize:11, color:"#a8d4a6", fontWeight:700, letterSpacing:".1em", textTransform:"uppercase" }}>Preventa y disponibilidad · Hacienda Santa Águeda</span>
               </div>
               <h1 style={{ fontSize:64, fontWeight:900, color:"#fff", lineHeight:1.0, margin:"0 0 4px", letterSpacing:"-.02em", fontStyle:"italic" }}>EQUIAH</h1>
-              <p style={{ fontSize:13, color:"rgba(255,255,255,.5)", margin:"0 0 16px", letterSpacing:".3em", textTransform:"uppercase", fontWeight:600 }}>DEPARTAMENTOS</p>
+              <p style={{ fontSize:13, color:"rgba(255,255,255,.5)", margin:"0 0 16px", letterSpacing:".3em", textTransform:"uppercase", fontWeight:600 }}>DEPARTAMENTOS Y TERRENOS</p>
               <p style={{ fontSize:20, color:"#a8d4a6", margin:"0 0 20px", fontStyle:"italic", fontWeight:300 }}>Respira calidad de vida.</p>
               <p style={{ fontSize:17, color:"rgba(255,255,255,.75)", lineHeight:1.8, margin:"0 0 16px" }}>
                 35,000 m² de naturaleza y comunidad. Casi 4,000 árboles, tecnología sustentable y espacios diseñados para vivir diferente. Junto a Val'Quirico, a 18 km de Cholula.
               </p>
-              <p style={{ fontSize:22, fontWeight:900, color:"#f59e0b", margin:"0 0 32px" }}>Encino desde $5,350,000 · Sauce desde $8,800,000</p>
+              <p style={{ fontSize:22, fontWeight:900, color:"#f59e0b", margin:"0 0 32px" }}>Encino desde {ENCINO_DESDE} · Sauce desde {SAUCE_DESDE}</p>
+              <p style={{ fontSize:15, color:"#e4f0df", margin:"-20px 0 24px", fontWeight:600 }}>Terrenos desde {LOTES_DESDE} MXN</p>
               <div style={{ display:"flex", gap:12, flexWrap:"wrap" }}>
-                <a href="https://wa.me/522222573237?text=Hola,%20me%20interesa%20información%20sobre%20Equiah%20Departamentos" target="_blank" rel="noreferrer" data-proyecto-cta="hero-whatsapp"
+                <a href="https://wa.me/522222573237?text=Hola,%20me%20interesa%20información%20sobre%20Equiah" target="_blank" rel="noreferrer" data-proyecto-cta="hero-whatsapp"
                   style={{ background:"#C8102E", color:"#fff", padding:"14px 28px", borderRadius:12, fontWeight:800, fontSize:15, textDecoration:"none" }}>
                   💬 Quiero información
                 </a>
                 <a href="#disponibilidad" data-proyecto-cta="hero-disponibilidad" style={{ background:"rgba(255,255,255,.12)", color:"#fff", padding:"14px 28px", borderRadius:12, fontWeight:700, fontSize:15, textDecoration:"none", border:"1px solid rgba(255,255,255,.25)" }}>
-                  Ver disponibilidad →
+                  Ver departamentos →
                 </a>
+                <a href="#terrenos" style={{ background:"rgba(255,255,255,.12)", color:"#fff", padding:"14px 24px", borderRadius:12, fontWeight:700, fontSize:15, textDecoration:"none", border:"1px solid rgba(255,255,255,.25)" }}>Ver terrenos →</a>
               </div>
             </div>
           </div>
@@ -235,7 +230,7 @@ export default function Equiah() {
               { val:"21", label:"Departamentos" },
               { val:"35,000", label:"m² totales" },
               { val:"~4,000", label:"Árboles" },
-              { val:"7", label:"Solo 7 disponibles" },
+              { val:String(DEPARTAMENTOS.length), label:"Deptos. disponibles" },
             ].map((s, i) => (
               <div key={i} style={{ padding:"28px 20px", textAlign:"center", borderRight: i < 3 ? "1px solid rgba(255,255,255,.08)" : "none" }}>
                 <div style={{ fontSize:28, fontWeight:900, color:"#a8d4a6" }}>{s.val}</div>
@@ -255,7 +250,7 @@ export default function Equiah() {
                 Equiah Villa Sustentable es un exclusivo desarrollo habitacional ubicado junto a Val'Quirico, en Hacienda Santa Águeda, Tlaxcala. A tan solo 18 km de Cholula, 26 km de Angelópolis y 15 km del Aeropuerto Internacional de Puebla, Equiah combina conectividad metropolitana con un entorno natural de 35,000 m² y casi 4,000 árboles.
               </p>
               <p style={{ fontSize:15, color:"#6b7280", lineHeight:1.8, margin:0 }}>
-                Con solo 21 departamentos en total y 7 unidades disponibles, Equiah ofrece dos modelos exclusivos: Encino de 2 recámaras y 161–169 m², y Sauce de 3 recámaras y 243–253 m². Cada departamento incluye 4 paneles solares, cerraduras inteligentes, bodega y 2 cajones de estacionamiento. Un proyecto de altísima plusvalía en la zona Puebla-Tlaxcala.
+                Con 21 departamentos en total y {DEPARTAMENTOS.length} unidades disponibles, Equiah ofrece dos modelos: Encino de 2 recámaras (con opción a tercera en A3 y B3) y Sauce de 3 recámaras. Cada departamento incluye 4 paneles solares, cerraduras inteligentes, bodega y uso de 2 cajones de estacionamiento. También dispone de {LOTES.length} lotes listados, uno con venta condicionada.
               </p>
             </div>
           </div>
@@ -332,9 +327,10 @@ export default function Equiah() {
 
             {/* ENCINO */}
             <div style={{ marginBottom:56 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:24 }}>
+              <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:24, flexWrap:"wrap" }}>
                 <h3 style={{ fontSize:24, fontWeight:900, color:"#1a1a2e", margin:0, fontStyle:"italic" }}>Encino</h3>
                 <span style={{ fontSize:13, color:"#6b7280" }}>2 Recámaras · 2.5 Baños · 1 Estudio · 161–169 m²</span>
+                <span style={{fontSize:12,fontWeight:700,background:"#edf4eb",color:"#285e34",padding:"4px 12px",borderRadius:99}}>{ENCINO.length} disponibles</span>
               </div>
               <div className="plano-grid" style={{ display:"grid", gridTemplateColumns:"300px 1fr", gap:32, alignItems:"start", marginBottom:24 }}>
                 <img src={IMGS.encino_plano} alt="Plano departamento Encino Equiah 2 recámaras" style={{ width:"100%", borderRadius:12, border:"1px solid #f3f4f6" }} />
@@ -347,7 +343,7 @@ export default function Equiah() {
                       </div>
                     ))}
                   </div>
-                  <p style={{ fontSize:22, fontWeight:900, color:"#C8102E", margin:0 }}>Desde $5,350,000</p>
+                  <p style={{ fontSize:22, fontWeight:900, color:"#C8102E", margin:0 }}>Desde {ENCINO_DESDE}</p>
                 </div>
               </div>
               <GaleriaGrid items={GALERIA_ENCINO} />
@@ -358,7 +354,7 @@ export default function Equiah() {
               <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:24, flexWrap:"wrap" }}>
                 <h3 style={{ fontSize:24, fontWeight:900, color:"#1a1a2e", margin:0, fontStyle:"italic" }}>Sauce</h3>
                 <span style={{ fontSize:13, color:"#6b7280" }}>3 Recámaras · 3.5 Baños · Family room · 243–253 m²</span>
-                <span style={{ fontSize:12, fontWeight:700, background:"#fff0f2", color:"#C8102E", padding:"4px 12px", borderRadius:99 }}>¡Solo 2 disponibles!</span>
+                <span style={{ fontSize:12, fontWeight:700, background:"#fff0f2", color:"#C8102E", padding:"4px 12px", borderRadius:99 }}>{SAUCE.length} disponibles</span>
               </div>
               <div className="plano-grid" style={{ display:"grid", gridTemplateColumns:"300px 1fr", gap:32, alignItems:"start", marginBottom:24 }}>
                 <img src={IMGS.sauce_plano} alt="Plano departamento Sauce Equiah 3 recámaras" style={{ width:"100%", borderRadius:12, border:"1px solid #f3f4f6" }} />
@@ -371,7 +367,7 @@ export default function Equiah() {
                       </div>
                     ))}
                   </div>
-                  <p style={{ fontSize:22, fontWeight:900, color:"#C8102E", margin:0 }}>Desde $8,800,000</p>
+                  <p style={{ fontSize:22, fontWeight:900, color:"#C8102E", margin:0 }}>Desde {SAUCE_DESDE}</p>
                 </div>
               </div>
               <GaleriaGrid items={GALERIA_SAUCE} />
@@ -397,75 +393,15 @@ export default function Equiah() {
           </div>
         </div>
 
-        {/* DISPONIBILIDAD */}
-        <div id="disponibilidad" style={{ padding:"72px 32px", background:"#fff" }}>
-          <div style={{ maxWidth:1100, margin:"0 auto" }}>
-            <div style={{ marginBottom:32 }}>
-              <p style={{ fontSize:11, color:"#C8102E", fontWeight:700, letterSpacing:".2em", textTransform:"uppercase", margin:"0 0 10px" }}>Lista de precios Abril 2026</p>
-              <h2 style={{ fontSize:36, fontWeight:900, color:"#1a1a2e", margin:"0 0 8px" }}>Disponibilidad Equiah</h2>
-              <p style={{ fontSize:14, color:"#6b7280" }}>Solo 7 unidades disponibles en total. El resto ya está vendido.</p>
-            </div>
-
-            <h3 style={{ fontSize:18, fontWeight:800, color:"#1a1a2e", margin:"0 0 16px" }}>Modelo Encino — 2 Recámaras</h3>
-            <div style={{ border:"1px solid #f3f4f6", borderRadius:16, overflow:"hidden", marginBottom:32, boxShadow:"0 4px 20px rgba(0,0,0,.06)", overflowX:"auto" }}>
-              <div style={{ display:"grid", gridTemplateColumns:"70px 70px 80px 1fr 80px 130px 120px", background:"#2d3a2e", minWidth:600 }}>
-                {["Depto","Nivel","m² Const","Extra","Total m²","Precio","Entrega"].map((h,i) => (
-                  <div key={i} style={{ padding:"12px 14px", fontSize:11, fontWeight:800, color:"#fff", borderLeft:i>0?"1px solid rgba(255,255,255,.15)":"none" }}>{h}</div>
-                ))}
-              </div>
-              {ENCINO.map((dep, i) => (
-                <div key={i} style={{ display:"grid", gridTemplateColumns:"70px 70px 80px 1fr 80px 130px 120px", background:i%2===0?"#fff":"#fafafa", borderTop:"1px solid #f3f4f6", minWidth:600 }}>
-                  <div style={{ padding:"13px 14px", fontSize:13, fontWeight:700, color:"#1a1a2e" }}>{dep.id}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, color:"#6b7280", borderLeft:"1px solid #f3f4f6" }}>{dep.nivel}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, color:"#374151", borderLeft:"1px solid #f3f4f6" }}>{dep.m2}</div>
-                  <div style={{ padding:"13px 14px", fontSize:12, color:"#6b7280", borderLeft:"1px solid #f3f4f6" }}>{dep.extra}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, color:"#374151", borderLeft:"1px solid #f3f4f6" }}>{dep.total}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, fontWeight:800, color:"#C8102E", borderLeft:"1px solid #f3f4f6" }}>{fmt(dep.precio)}</div>
-                  <div style={{ padding:"13px 14px", fontSize:12, color:"#374151", borderLeft:"1px solid #f3f4f6" }}>{dep.entrega}</div>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:16, flexWrap:"wrap" }}>
-              <h3 style={{ fontSize:18, fontWeight:800, color:"#1a1a2e", margin:0 }}>Modelo Sauce — 3 Recámaras</h3>
-              <span style={{ fontSize:12, fontWeight:700, background:"#fff0f2", color:"#C8102E", padding:"4px 12px", borderRadius:99 }}>¡Solo 2 disponibles!</span>
-            </div>
-            <div style={{ border:"1px solid #f3f4f6", borderRadius:16, overflow:"hidden", marginBottom:12, boxShadow:"0 4px 20px rgba(0,0,0,.06)", overflowX:"auto" }}>
-              <div style={{ display:"grid", gridTemplateColumns:"70px 70px 80px 1fr 80px 130px 120px", background:"#1a1a2e", minWidth:600 }}>
-                {["Depto","Nivel","m² Const","Extra","Total m²","Precio","Entrega"].map((h,i) => (
-                  <div key={i} style={{ padding:"12px 14px", fontSize:11, fontWeight:800, color:"#fff", borderLeft:i>0?"1px solid rgba(255,255,255,.15)":"none" }}>{h}</div>
-                ))}
-              </div>
-              {SAUCE.map((dep, i) => (
-                <div key={i} style={{ display:"grid", gridTemplateColumns:"70px 70px 80px 1fr 80px 130px 120px", background:i%2===0?"#fff":"#fafafa", borderTop:"1px solid #f3f4f6", minWidth:600 }}>
-                  <div style={{ padding:"13px 14px", fontSize:13, fontWeight:700, color:"#1a1a2e" }}>{dep.id}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, color:"#6b7280", borderLeft:"1px solid #f3f4f6" }}>{dep.nivel}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, color:"#374151", borderLeft:"1px solid #f3f4f6" }}>{dep.m2}</div>
-                  <div style={{ padding:"13px 14px", fontSize:12, color:"#6b7280", borderLeft:"1px solid #f3f4f6" }}>{dep.extra}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, color:"#374151", borderLeft:"1px solid #f3f4f6" }}>{dep.total}</div>
-                  <div style={{ padding:"13px 14px", fontSize:13, fontWeight:800, color:"#C8102E", borderLeft:"1px solid #f3f4f6" }}>{fmt(dep.precio)}</div>
-                  <div style={{ padding:"13px 14px", fontSize:12, color:"#374151", borderLeft:"1px solid #f3f4f6" }}>{dep.entrega}</div>
-                </div>
-              ))}
-            </div>
-            <p style={{ fontSize:12, color:"#9ca3af", fontStyle:"italic", marginBottom:32 }}>*Precios en MXN + IVA. Sujetos a cambio. Las condiciones pueden adaptarse al esquema de pago.</p>
-
-            <div style={{ textAlign:"center" }}>
-              <a href="https://wa.me/522222573237?text=Hola,%20me%20interesa%20información%20sobre%20Equiah%20Departamentos" target="_blank" rel="noreferrer" data-proyecto-cta="disponibilidad-whatsapp"
-                style={{ display:"inline-block", background:"#C8102E", color:"#fff", padding:"14px 32px", borderRadius:12, fontWeight:800, fontSize:15, textDecoration:"none" }}>
-                💬 Apartar mi departamento en Equiah
-              </a>
-            </div>
-          </div>
-        </div>
+        <EquiahAvailability />
 
         {/* CTA */}
         <div style={{ padding:"72px 32px", background:"#2d3a2e", textAlign:"center" }}>
           <div style={{ maxWidth:640, margin:"0 auto" }}>
-            <h2 style={{ fontSize:36, fontWeight:900, color:"#fff", margin:"0 0 16px", lineHeight:1.1 }}>7 unidades. Sin segunda oportunidad.</h2>
-            <p style={{ fontSize:16, color:"rgba(255,255,255,.7)", margin:"0 0 32px", lineHeight:1.7 }}>Equiah ya está prácticamente vendido. Si te interesa vivir en uno de los proyectos sustentables más únicos cerca de Puebla, habla con nosotros hoy.</p>
+            <h2 style={{ fontSize:36, fontWeight:900, color:"#fff", margin:"0 0 16px", lineHeight:1.1 }}>Tu próxima casa empieza en Equiah.</h2>
+            <p style={{ fontSize:16, color:"rgba(255,255,255,.7)", margin:"0 0 32px", lineHeight:1.7 }}>Descubre los departamentos disponibles y terrenos residenciales. Te acompañamos a conocer el desarrollo, verificar las fechas de entrega y encontrar el esquema de pago adecuado.</p>
             <div style={{ display:"flex", gap:12, justifyContent:"center", flexWrap:"wrap" }}>
-              <a href="https://wa.me/522222573237?text=Hola,%20me%20interesa%20información%20sobre%20Equiah%20Departamentos" target="_blank" rel="noreferrer" data-proyecto-cta="cta-final-whatsapp"
+              <a href="https://wa.me/522222573237?text=Hola,%20me%20interesa%20información%20sobre%20Equiah" target="_blank" rel="noreferrer" data-proyecto-cta="cta-final-whatsapp"
                 style={{ background:"#C8102E", color:"#fff", padding:"14px 28px", borderRadius:12, fontWeight:800, fontSize:15, textDecoration:"none" }}>
                 💬 Hablar por WhatsApp
               </a>
